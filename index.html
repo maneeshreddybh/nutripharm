@@ -563,28 +563,41 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     }
 
     /* ================= HERO ================= */
+    /* Hero: full-width banner (soft leaves + six-step product cycle on the right),
+       text on the left. The banner is 2000x928 (ratio 2.155); its top, bottom and
+       left edges fade into #eff2ef, the hero's background colour, so it can sit
+       smaller than the hero without a visible edge.
+       The product cycle starts 56% across the banner. The banner is sized so the
+       cycle starts 40px right of the text column (--vhs-text-right) and is no
+       taller than the hero:
+         height = min(hero height, (screen width - text right - 40px) / 0.44 / 2.155) */
     .vhs-hero {
+        --vhs-text-right: calc(max(40px, (100vw - 1180px) / 2) + min(560px, 44vw));
         position: relative;
-        background: #ffffff;
+        background: #eff2ef url(assets/home-hero-banner.webp) right center no-repeat;
+        background-size: auto min(100%, calc((100vw - var(--vhs-text-right) - 40px) * 1.0545));
         overflow: hidden;
-        padding: 48px 40px 56px;
+        padding: 64px 40px 72px;
     }
     .vhs-hero-inner {
-        max-width: 1180px;
+        position: relative;
+        width: 100%;
+        max-width: 1180px !important; /* Astra's page-builder rule otherwise sets max-width: none */
         margin: 0 auto;
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        gap: 50px;
     }
+    /* text column stays to the left of the product cycle */
+    .vhs-hero-copy { max-width: min(560px, 44vw); }
+    /* soft white wash behind the text for readability */
     .vhs-hero::before {
         content: '';
         position: absolute;
-        top: -180px; right: -160px;
-        width: 480px; height: 480px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(74,157,63,0.14) 0%, rgba(74,157,63,0) 70%);
+        inset: 0;
+        background: linear-gradient(90deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.45) 35%, rgba(255,255,255,0) 55%);
         pointer-events: none;
+    }
+    .vhs-visually-hidden {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip-path: inset(50%); white-space: nowrap;
     }
     .vhs-eyebrow {
         display: inline-flex; align-items: center; gap: 8px;
@@ -626,24 +639,23 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     .vhs-hero-certs img {
         width: 100%; height: auto; display: block;
     }
-    .vhs-hero-media {
-        position: relative;
-        opacity: 0; transform: translateY(24px) scale(0.97); animation: vhsRise 0.9s ease forwards; animation-delay: 0.2s;
-        width: 100%;
-        max-width: 600px;
-        margin: 0 auto;
-        justify-self: center;
-        align-self: center;
-    }
-    .vhs-hero-media img {
-        width: 100%; height: auto; display: block; border-radius: 20px;
-    }
     @keyframes vhsRise { to { opacity: 1; transform: translateY(0) scale(1); } }
-    @media (max-width: 1024px) { .vhs-hero h1 { font-size: 38px; } .vhs-hero-inner { gap: 34px; } }
+    @media (max-width: 1024px) { .vhs-hero h1 { font-size: 38px; } }
+    /* Tablets and phones: banner becomes a strip on top, text below.
+       Strip height keeps the banner at least as wide as the screen (ratio 2.155). */
+    @media (max-width: 1100px) {
+        .vhs-hero {
+            --vhs-strip: max(300px, 47vw);
+            background:
+                url(assets/home-hero-banner.webp) right top / auto var(--vhs-strip) no-repeat,
+                linear-gradient(180deg, #eef1ed 0, #f6f8f5 100%);
+            padding: calc(var(--vhs-strip) + 24px) 20px 44px;
+        }
+        .vhs-hero::before { display: none; }
+        .vhs-hero-copy { max-width: 640px; margin: 0 auto; }
+    }
     @media (max-width: 768px) {
-        .vhs-hero { padding: 36px 20px 44px; }
-        .vhs-hero-inner { grid-template-columns: 1fr; text-align: center; }
-        .vhs-hero-media { order: -1; margin-bottom: 8px; max-width: 420px; }
+        .vhs-hero-inner { text-align: center; }
         .vhs-hero h1 { font-size: 30px; }
         .vhs-hero p.vhs-sub { font-size: 15.5px; margin-left: auto; margin-right: auto; }
         .vhs-cta-row { justify-content: center; }
@@ -1402,8 +1414,6 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
         .vcf-form { grid-template-columns: 1fr; }
     }
 
-        .vivid-hero-graphic { width: 100%; height: auto; display: block; }
-
     /* ---------- shared type scale ----------
        Site-wide roles: h1 clamp(30-46px) / h2 clamp(25-32px), both Poppins;
        17px card headings; 16.5px hero sub, 15.5px lead, 14px body in Inter;
@@ -1430,11 +1440,8 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
                      width="5200" height="1120" decoding="async">
             </div>
         </div>
-        <div class="vhs-hero-media">
-            <img class="vivid-hero-graphic" src="assets/product-lifecycle.webp"
-                 alt="Vivid Nutripharm six-step product development cycle: idea, research, formulation, manufacturing, quality and validation, and brand launch"
-                 width="1900" height="1990" fetchpriority="high" decoding="async">
-        </div>
+        <!-- the six-step product cycle is part of the hero background banner -->
+        <span class="vhs-visually-hidden">Vivid Nutripharm six-step product development cycle: idea, research, formulation, manufacturing, quality and validation, and brand launch</span>
     </div>
 </section>
 
