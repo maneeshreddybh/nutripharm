@@ -379,7 +379,7 @@ window.PRODUCTS = {
               ['shield', 'FSSAI | ISO | GMP', 'Manufactured in certified quality-controlled facilities.'],
               ['sliders', 'Customizable Strains & Flavour', 'Tailored probiotic formulations to meet brand requirements.']] },
     s4: { headline: 'Balance your gut.<br>Support digestion.<br>Feel better from within.', headlineSize: 40,
-          chips: ['Probiotic', 'Prebiotic', 'Glutamine'], badge: '30 tablets &nbsp;|&nbsp; One month dose' },
+          chips: ['Probiotic', 'Prebiotic', 'Glutamine'], badge: '15 tablets &nbsp;|&nbsp; One tablet per serving' },
     s5: { eyebrow: 'Everyday support', headline: 'Gut wellness made <em>simple</em>',
       points: [['fizz', 'Convenient Effervescent Delivery', 'Offers an easy-to-consume alternative to conventional probiotic capsules.'],
                ['cells', 'Digestive & Microflora Support', 'Designed to support digestive balance and healthy gut microflora.'],
@@ -390,7 +390,7 @@ window.PRODUCTS = {
     lists: { who: { eyebrow: 'Who should use it?', headline: 'Made for <em>everyday gut health</em>',
       items: [['stomach', 'Individuals experiencing occasional digestive discomfort'], ['cells', 'People looking to maintain healthy gut microflora'],
               ['leaf', 'Individuals seeking support for digestive balance'], ['user', 'Adults maintaining everyday gut wellness']] } },
-    closings: { available: { eyebrow: 'Effervescent tablets', headline: 'Available in <em>effervescent form</em>', size: 52, chip: '30 tablets · One month dose', w: 240, top: 300 } }
+    closings: { available: { eyebrow: 'Effervescent tablets', headline: 'Available in <em>effervescent form</em>', size: 52, chip: '15 tablets · One tablet per serving', w: 240, top: 300 } }
   },
 
   'weight-probiotics': {
@@ -410,7 +410,7 @@ window.PRODUCTS = {
               ['shield', 'FSSAI | ISO | GMP', 'Manufactured in certified quality-controlled facilities.'],
               ['sliders', 'Customizable Strains & Dosage', 'Tailored formulations to meet brand requirements.']] },
     s4: { headline: 'Support your metabolism.<br>Balance your gut.<br>Move towards your goals.', headlineSize: 38,
-          chips: ['Carnitine', 'Probiotic blend'], badge: '30 tablets &nbsp;|&nbsp; One month dose' },
+          chips: ['Carnitine', 'Probiotic blend'], badge: '15 tablets &nbsp;|&nbsp; One tablet per serving' },
     s5: { eyebrow: 'Everyday support', headline: 'Wellness made <em>simple</em>',
       points: [['fizz', 'Convenient Effervescent Delivery', 'Designed for convenient daily consumption in a refreshing drink format.'],
                ['cells', 'Gut Microbiome Support', 'Formulated to support gut microbial balance as part of wellness routines.'],
@@ -422,7 +422,7 @@ window.PRODUCTS = {
     lists: { who: { eyebrow: 'Who should use it?', headline: 'Made for <em>your goals</em>',
       items: [['run', 'Adults with healthy weight management goals'], ['cells', 'Individuals looking to support gut microbiome balance'],
               ['leaf', 'People complementing balanced nutrition and an active lifestyle'], ['user', 'Adults seeking a convenient daily effervescent']] } },
-    closings: { available: { eyebrow: 'Effervescent tablets', headline: 'Available in <em>effervescent form</em>', size: 52, chip: '30 tablets · One month dose', w: 240, top: 300 } }
+    closings: { available: { eyebrow: 'Effervescent tablets', headline: 'Available in <em>effervescent form</em>', size: 52, chip: '15 tablets · One tablet per serving', w: 240, top: 300 } }
   },
 
   'molecular-hydrogen': {
@@ -441,7 +441,7 @@ window.PRODUCTS = {
               ['shield', 'FSSAI | ISO | GMP', 'Manufactured in certified quality-controlled facilities.'],
               ['sliders', 'Customizable Flavour & Strength', 'Tailored formulations to meet brand requirements.']] },
     s4: { headline: 'Hydrate smarter.<br>Support antioxidant defence.<br>Refresh your wellness.', headlineSize: 36,
-          chips: ['Magnesium metal', 'Bicarbonate'], badge: '30 tablets &nbsp;|&nbsp; One month' },
+          chips: ['Magnesium metal', 'Bicarbonate'], badge: '15 tablets &nbsp;|&nbsp; One tablet per serving' },
     s5: { eyebrow: 'Everyday support', headline: 'Hydration made <em>simple</em>',
       points: [['fizz', 'Convenient Drink-Based Delivery', 'Transforms water into hydrogen-rich water through effervescent dissolution.'],
                ['atoms', 'Molecular Hydrogen Technology', 'Designed to deliver dissolved molecular hydrogen in a convenient format.'],
@@ -452,7 +452,7 @@ window.PRODUCTS = {
     lists: { who: { eyebrow: 'Who should use it?', headline: 'Made for <em>smarter hydration</em>',
       items: [['shield', 'Health-conscious individuals interested in antioxidant wellness'], ['run', 'Active individuals complementing their fitness routines'],
               ['drop', 'Adults seeking convenient hydrogen-rich water'], ['atoms', 'Individuals exploring molecular hydrogen technology']] } },
-    closings: { available: { eyebrow: 'Effervescent tablets', headline: 'Available in <em>effervescent form</em>', size: 52, chip: '30 tablets · One month', w: 240, top: 300 } }
+    closings: { available: { eyebrow: 'Effervescent tablets', headline: 'Available in <em>effervescent form</em>', size: 52, chip: '15 tablets · One tablet per serving', w: 240, top: 300 } }
   },
 
   /* ================= Mushroom tinctures (mushroom-tinctures.html) ================= */
@@ -477,7 +477,7 @@ window.PRODUCTS = {
       pros: ['Cordyceps extract in a convenient liquid format', 'Designed to support energy, endurance and vitality', 'Convenient glycerol-based delivery format', 'Supports active lifestyle and wellness formulations'],
       cons: ['Often available as capsules or tablets', 'May require swallowing multiple capsules daily', 'May not offer a ready-to-use liquid extract'] },
     lists: {
-      formats: { eyebrow: 'Formats', headline: 'Suitable <em>formats</em>',
+      formats: { eyebrow: 'Formats', headline: 'Suitable <em>formats</em>', sub: 'It can be mixed into:',
         items: [['cup', 'Shots & wellness drinks'], ['fizz', 'Beverages'], ['spray', 'Oral sprays'], ['drop', 'Drops & liquid supplements']] },
       ingredients: { eyebrow: 'Ingredients', headline: 'What’s <em>inside</em>',
         items: [['mushroom', 'Cordyceps militaris dual extract'], ['leaf', 'Vegetable glycerine'], ['drop', 'Purified water']] },
@@ -508,7 +508,7 @@ window.PRODUCTS = {
       pros: ['Lion’s Mane extract in a convenient liquid format', 'Designed to support cognitive wellness and focus', 'Convenient glycerol-based liquid delivery', 'Suits cognitive and functional mushroom formulas'],
       cons: ['Often available as capsules or powders', 'May require swallowing capsules or mixing powders', 'May not offer a ready-to-use liquid extract'] },
     lists: {
-      formats: { eyebrow: 'Formats', headline: 'Suitable <em>formats</em>',
+      formats: { eyebrow: 'Formats', headline: 'Suitable <em>formats</em>', sub: 'It can be mixed into:',
         items: [['drop', 'Drops'], ['cup', 'Functional drinks'], ['fizz', 'Shots'], ['spray', 'Oral sprays']] },
       ingredients: { eyebrow: 'Ingredients', headline: 'What’s <em>inside</em>',
         items: [['mushroom', 'Lion’s Mane dual extract'], ['leaf', '100% fruiting bodies'], ['drop', 'Purified water'], ['drop', 'Glycerine']] },
@@ -540,7 +540,7 @@ window.PRODUCTS = {
       pros: ['Reishi extract in a convenient liquid format', 'Designed to support relaxation and overall wellness', 'Convenient glycerol-based liquid delivery', 'Suits wellness and mushroom-based formulas'],
       cons: ['Often capsules, tablets or dry powders', 'May need extra preparation depending on the form', 'May not offer a convenient liquid extract'] },
     lists: {
-      formats: { eyebrow: 'Formats', headline: 'Suitable <em>formats</em>',
+      formats: { eyebrow: 'Formats', headline: 'Suitable <em>formats</em>', sub: 'It can be mixed into:',
         items: [['drop', 'Drops'], ['cup', 'Beverages'], ['spray', 'Oral sprays'], ['fizz', 'Shots'], ['fruit', 'Gummies']] },
       ingredients: { eyebrow: 'Ingredients', headline: 'What’s <em>inside</em>',
         items: [['mushroom', 'Ganoderma lucidum dual extract'], ['leaf', 'Vegetable glycerol'], ['drop', 'Purified water']] },

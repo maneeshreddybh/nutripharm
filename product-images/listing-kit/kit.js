@@ -180,10 +180,11 @@
   S.list = key => {
     const L = P.lists[key], n = L.items.length, tight = n > 4;
     return `<div style="position:absolute;left:0;right:0;top:52px;text-align:center"><div class="eyebrow">${L.eyebrow}</div>
-        <h1 class="h" style="font-size:54px;margin-top:12px">${L.headline}</h1></div>
+        <h1 class="h" style="font-size:54px;margin-top:12px">${L.headline}</h1>
+        ${L.sub ? `<div style="margin-top:12px;font-size:26px;font-weight:600;color:var(--accent)">${L.sub}</div>` : ''}</div>
       <div class="shadow" style="left:60px;top:905px;width:300px;height:50px"></div>
-      <div style="position:absolute;left:85px;top:225px;width:250px">${bottle()}</div>
-      <div style="position:absolute;left:400px;right:50px;top:${tight ? 190 : 205}px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:${tight ? 14 : 20}px">
+      <div style="position:absolute;left:85px;top:${L.sub ? 245 : 225}px;width:250px">${bottle()}</div>
+      <div style="position:absolute;left:400px;right:50px;top:${(tight ? 190 : 205) + (L.sub ? 40 : 0)}px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:${tight ? 14 : 20}px">
         ${L.items.map(([ic, t, s]) => `<div class="card" style="display:flex;gap:20px;padding:${tight ? 20 : 26}px 26px;align-items:center">${icon(ic, 'icon', `width:${tight ? 54 : 60}px;height:${tight ? 54 : 60}px`)}<div><div class="ct" style="font-size:${tight ? 22 : 24}px">${esc(t)}</div>${s ? `<div class="cs">${esc(s)}</div>` : ''}</div></div>`).join('')}
       </div>`;
   };
