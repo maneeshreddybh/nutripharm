@@ -43,6 +43,8 @@
     run: '<circle cx="29" cy="8" r="4"/><path d="M20 44l5-12-6-6 4-10 7 6 7 2"/><path d="M23 16l-8 2-3 7"/><path d="M25 32l8 4 2 8"/>',
     drop: '<path d="M24 5C18 14 11 21 11 29a13 13 0 0 0 26 0c0-8-7-15-13-24z"/><path d="M18 30a6 6 0 0 0 6 6"/>',
     layers: '<path d="M24 6L6 15l18 9 18-9z"/><path d="M6 24l18 9 18-9"/><path d="M6 33l18 9 18-9"/>',
+    drops2: '<path d="M18 8C13 16 8 21 8 27a10 10 0 0 0 20 0c0-6-5-11-10-19z"/><path d="M35 22c-3 4.5-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-6.5-6-11z"/>',
+    hexes: '<path d="M18 8l11 6.4v12.8L18 33.6 7 27.2V14.4z"/><path d="M34 26l7 4v8l-7 4-7-4v-8z"/>',
     lipo: '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<circle cx="${(24 + 14.5 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(24 + 14.5 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="1.6" fill="#fff"/>`).join(''),
     mushroom: '<path d="M6 22C6 12 14 6 24 6s18 6 18 16z"/><path d="M18 22v14a6 6 0 0 0 12 0V22"/><circle cx="16" cy="14" r="2"/><circle cx="30" cy="12" r="2.5"/>',
     flower: '<circle cx="24" cy="18" r="4"/><path d="M24 14c-2-6 2-10 0-10s2 4 0 10M28 18c6-2 10 2 10 0s-4 2-10 0M20 18c-6-2-10 2-10 0s4 2 10 0M24 22c-2 6 2 10 0 10"/><path d="M24 22v22M24 36c-4-4-10-4-12-2M24 34c4-4 10-4 12-2"/>',
@@ -199,6 +201,25 @@
       <div style="position:absolute;left:${500 - (K.w || 200) / 2}px;top:${K.top || 330}px;width:${K.w || 200}px">${bottle()}</div>`;
   };
 
+  // extraction process page: two extraction cards joined by "+", then the result
+  S.process = () => {
+    const X = P.process;
+    const card = (c, x, col) => `<div style="position:absolute;left:${x}px;top:300px;width:420px;height:470px;border-radius:30px;background:#fff;border:2.5px solid ${rgba(col, .35)};box-shadow:0 18px 40px ${rgba(A, .10)}">
+        <div style="position:absolute;left:150px;top:-62px;width:120px;height:120px;border-radius:50%;background:linear-gradient(145deg,${mix(col, '#ffffff', .25)},${col});display:grid;place-items:center;box-shadow:0 12px 26px ${rgba(col, .35)}">
+          <svg viewBox="0 0 48 48" style="width:60px;height:60px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">${I[c.icon]}</svg></div>
+        <div style="margin:82px auto 0;width:max-content;padding:10px 24px;border-radius:12px;background:${rgba(col, .14)};color:${mix(col, '#000000', .25)};font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase">${c.label}</div>
+        ${c.items.map(([t, s]) => `<div style="text-align:center;padding:0 30px;margin-top:22px"><div style="font-size:28px;font-weight:800;color:var(--ink)">${t}</div><div style="font-size:18.5px;line-height:1.42;color:var(--muted);margin-top:6px">${s}</div></div>`)
+          .join(`<div style="margin:18px auto 0;width:34px;height:34px;border-radius:50%;background:${rgba(col, .18)};color:${mix(col, '#000000', .2)};display:grid;place-items:center;font-weight:800;font-size:22px">+</div>`)}
+      </div>`;
+    return `<div style="position:absolute;left:0;right:0;top:50px;text-align:center"><div class="eyebrow">${X.eyebrow}</div>
+        <h1 class="h" style="font-size:56px;margin-top:12px">${X.headline}</h1>
+        <div style="margin-top:14px;font-size:21px;color:var(--muted)">${X.sub}</div></div>
+      ${card(X.cards[0], 50, B)}${card(X.cards[1], 530, A)}
+      <div style="position:absolute;left:470px;top:505px;width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700;line-height:1;z-index:2">+</div>
+      <div style="position:absolute;left:0;right:0;top:812px;text-align:center;font-size:20px;color:var(--muted)">${X.note}</div>
+      <div style="position:absolute;left:0;right:0;top:860px;text-align:center"><span style="display:inline-block;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,${A},${B});color:#fff;font-weight:800;font-size:22px;letter-spacing:.05em;text-transform:uppercase">${X.result}</span></div>`;
+  };
+
   const FL = [['Strawberry', 'strawberry', '#f0647d', '#c42a4a', '#fde8ec'], ['Mint', 'mint', '#3cc79a', '#138a65', '#e3f7f0'], ['Orange', 'orange', '#ffa53d', '#e46a0c', '#fff0de'], ['Mango', 'mango', '#ffd04a', '#e59a00', '#fff6d6']];
   S.s8 = () => `<div style="position:absolute;left:0;right:0;top:60px;text-align:center"><div class="eyebrow">${P.s8.eyebrow || 'Choose your flavour'}</div>
       <h1 class="h" style="font-size:56px;margin-top:12px">${P.s8.headline}</h1></div>
@@ -221,7 +242,7 @@
     ['s4', 's4', '04-formula'], ['s5', 's5', '05-how-it-works'], ['s6', 's6', '06-spray-vs-tablets'], ['s7', 's7', '07-how-to-use'], ['s8', 's8', '08-flavours']];
   const PAGES = P.pages || SPRAY_PAGES;
   window.PAGES = PAGES.map(p => [p[0], p[2]]);
-  const BGT = { list: BG.s5, closing: BG.s7 };
+  const BGT = { list: BG.s5, closing: BG.s7, process: `linear-gradient(180deg,${C.tint} 0%,${C.tint2} 100%)` };
   const root = document.getElementById('root');
   PAGES.forEach(([id, type, , , key]) => {
     const sec = document.createElement('section');
