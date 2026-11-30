@@ -39,6 +39,9 @@ window.MOTIFS = function (pid, C) {
     flame: (c, f) => `<path d="M0 -50C10 -24 34 -14 34 14A34 34 0 0 1-34 14C-34 -6-18 -16-14 -34-6 -22 4 -26 0 -50z" fill="${f}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><path d="M0 4c6 10 14 14 14 24a14 14 0 0 1-28 0c0-8 8-12 14-24z" fill="${c}" opacity=".5"/>`,
     bubble: (c) => { const id = uid('b'); return `<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".35"/></radialGradient></defs><circle r="46" fill="url(#${id})" stroke="${c}" stroke-width="2.5"/><ellipse cx="-16" cy="-18" rx="10" ry="6" fill="#fff" opacity=".8" transform="rotate(-35 -16 -18)"/>`; },
     target: (c) => `<g fill="none" stroke="${c}" stroke-width="4"><circle r="44"/><circle r="28"/></g><circle r="10" fill="${c}"/>`,
+    mushroom: (c, f) => `<path d="M-48 -2C-48 -34-22 -50 0 -50S48 -34 48 -2z" fill="${f}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><path d="M-14 -2v34a14 14 0 0 0 28 0V-2" fill="${f}" stroke="${c}" stroke-width="4"/><circle cx="-22" cy="-24" r="6" fill="${c}" opacity=".45"/><circle cx="12" cy="-34" r="5" fill="${c}" opacity=".45"/><circle cx="26" cy="-14" r="4" fill="${c}" opacity=".45"/>`,
+    bacteria: (c, f) => `<g transform="rotate(-25)"><rect x="-46" y="-20" width="92" height="40" rx="20" fill="${f}" stroke="${c}" stroke-width="4"/>${[-24, -4, 16].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 6 : -5}" r="5" fill="${c}" opacity=".55"/>`).join('')}<path d="M46 0c8 -6 14 4 22 -2" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
+    h2: (c, f) => { const id = uid('h2'); return `<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="${f}" stop-opacity=".55"/></radialGradient></defs><circle r="46" fill="url(#${id})" stroke="${c}" stroke-width="3"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="${c}">H₂</text>`; },
     hexgem: (c, f, t) => `<path d="M0 -48L42 -24V24L0 48-42 24V-24z" fill="${f}" stroke="${c}" stroke-width="4"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" fill="${c}">${t}</text>`
   };
 
@@ -52,6 +55,7 @@ window.MOTIFS = function (pid, C) {
       pts.forEach((p, i) => { pts.map((q, j) => [j, Math.hypot(p[0] - q[0], p[1] - q[1])]).filter(([j]) => j > i).sort((a, b) => a[1] - b[1]).slice(0, 2).forEach(([j, d]) => { if (d < 260) s += `<line x1="${p[0]}" y1="${p[1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="${c}" stroke-width="1.6" opacity="${op}"/>`; }); s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${c}" opacity="${op * 1.6}"/>`; }); return s; },
     hexes: (c, op) => { const id = uid('h'), sz = 40, w = sz * Math.sqrt(3), h = sz * 3; return `<defs><pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><path d="M${w / 2} 0L${w} ${sz / 2}V${sz * 1.5}L${w / 2} ${sz * 2}L0 ${sz * 1.5}V${sz / 2}z M${w / 2} ${sz * 2}V${h}" fill="none" stroke="${c}" stroke-width="1.5"/></pattern></defs><rect width="1000" height="1000" fill="url(#${id})" opacity="${op}"/>`; },
     juice: (c, op) => { let s = ''; for (let i = 0; i < 34; i++) { const r = 3 + R() * 9; s += `<circle cx="${R() * 1000}" cy="${R() * 1000}" r="${r}" fill="${c}" opacity="${(op * (.4 + R() * .6)).toFixed(3)}"/>`; } return s; },
+    fizz: (c, op, k = 60) => { let s = ''; for (let i = 0; i < k; i++) { const r = 3 + R() * 12; s += `<circle cx="${R() * 1000}" cy="${R() * 1000}" r="${r}" fill="none" stroke="${c}" stroke-width="${1.2 + r * .12}" opacity="${(op * (.4 + R() * .6)).toFixed(3)}"/>`; } return s; },
     confetti: (cols, op) => { let s = ''; for (let i = 0; i < 40; i++) { const x = R() * 1000, y = R() * 1000; s += `<rect x="${x}" y="${y}" width="${6 + R() * 8}" height="${3 + R() * 4}" rx="2" fill="${cols[i % cols.length]}" transform="rotate(${R() * 180} ${x} ${y})" opacity="${op}"/>`; } return s; }
   };
 
@@ -63,7 +67,13 @@ window.MOTIFS = function (pid, C) {
     s4: [[905, 120, 100], [600, 920, 80], [975, 640, 60], [800, 60, 45]],
     s5: [[48, 70, 60], [955, 70, 60], [90, 175, 34], [915, 175, 34]],
     s6: [[85, 95, 70], [920, 100, 74], [500, 968, 32], [190, 190, 30], [810, 190, 30]],
-    s7: [[180, 420, 150], [830, 440, 140], [110, 250, 70], [905, 640, 80], [250, 640, 60], [700, 250, 50]]
+    s7: [[180, 420, 150], [830, 440, 140], [110, 250, 70], [905, 640, 80], [250, 640, 60], [700, 250, 50]],
+    // list pages: header corners + left column under the product; closing pages: either side of the product
+    list0: [[48, 70, 60], [955, 70, 60], [90, 175, 34], [915, 175, 34]],
+    list1: [[60, 80, 70], [945, 85, 64], [110, 180, 30], [895, 175, 30]],
+    list2: [[52, 75, 64], [950, 75, 58], [100, 185, 32], [905, 180, 36]],
+    closing0: [[170, 560, 140], [830, 560, 140], [120, 360, 70], [880, 360, 70], [240, 820, 70], [760, 820, 70]],
+    closing1: [[180, 620, 130], [820, 600, 130], [110, 420, 64], [890, 420, 64], [250, 860, 60], [750, 860, 60]]
   };
 
   /* ---------- per product: elements cycled over the spots + wash ---------- */
@@ -81,6 +91,13 @@ window.MOTIFS = function (pid, C) {
     'erectile-dysfunction': { items: ['heart', 'pulse', 'heart', 'sparkle', 'heart', 'pulse', 'sparkle'], wash: (d) => W.vessels(d ? '#fff' : deep, .05) },
     testoboost: { items: ['male', 'flame', 'bolt', 'dumbbell', 'flame', 'male', 'bolt'], wash: (d) => W.hexes(d ? '#fff' : deep, .05) },
     'dry-mouth': { items: ['bubble', 'drop', 'leaf', 'bubble', 'drop', 'bubble', 'leaf'], wash: (d) => W.juice(d ? '#fff' : bright, .2) + W.waves(d ? '#fff' : bright, .1) },
+    'instant-sex-drive': { items: ['heart', 'flame', 'sparkle', 'heart', 'flame', 'sparkle', 'heart'], wash: (d) => W.fizz(d ? '#fff' : bright, .3) },
+    'gut-probiotics': { items: ['bacteria', 'leaf', 'bubble', 'bacteria', 'leaf', 'bubble', 'bacteria'], wash: (d) => W.fizz(d ? '#fff' : bright, .3) },
+    'weight-probiotics': { items: ['bolt', 'leaf', 'bacteria', 'sparkle', 'bubble', 'leaf', 'bolt'], wash: (d) => W.fizz(d ? '#fff' : bright, .3) },
+    'molecular-hydrogen': { items: ['h2', 'bubble', 'drop', 'h2', 'bubble', 'sparkle', 'h2'], wash: (d) => W.fizz(d ? '#fff' : bright, .35) },
+    'cordy-amrit': { items: ['mushroom', 'leaf', 'bolt', 'drop', 'mushroom', 'leaf', 'bolt'], wash: (d) => W.waves(d ? '#fff' : deep, .1) },
+    'lions-mane': { items: ['mushroom', 'neuron', 'leaf', 'drop', 'mushroom', 'sparkle', 'leaf'], wash: (d) => W.network(d ? '#fff' : deep, .08) },
+    'reishi': { items: ['mushroom', 'leaf', 'moon', 'drop', 'mushroom', 'leaf', 'sparkle'], wash: (d) => W.waves(d ? '#fff' : deep, .1) },
     'vitamin-b12': { items: ['bolt', 'neuron', 'sparkle', 'bolt', 'neuron', 'sparkle', 'bolt'], wash: (d) => W.network(d ? '#fff' : deep, .1) }
   };
   const P = PLAN[pid]; if (!P) return null;
@@ -94,8 +111,9 @@ window.MOTIFS = function (pid, C) {
       case 'citrusL': return E.citrus('#8cc63f', '#f4fbe4');
       case 'citrusY': return E.citrus('#f5cf2b', '#fffbe0');
       case 'leaf': return E.leaf(d ? 'rgba(255,255,255,.7)' : '#4caf50');
-      case 'drop': return E.drop(d ? 'rgba(255,255,255,.75)' : (pid === 'dry-mouth' ? '#6fd0e0' : '#ffb63d'));
+      case 'drop': return E.drop(d ? 'rgba(255,255,255,.75)' : (pid === 'dry-mouth' || pid === 'molecular-hydrogen' ? '#6fd0e0' : '#ffb63d'));
       case 'bubble': return E.bubble(d ? '#ffffff' : bright);
+      case 'mushroom': case 'bacteria': case 'h2': return E[kind](line, fill);
       case 'swirl': case 'male': case 'target': return E[kind](d ? '#ffffff' : deep);
       case 'rbc': return E.rbc(d ? '#ffd7d2' : '#d8323f');
       case 'rbcs': return g(-22, -10, 0, .7, E.rbc(d ? '#ffd7d2' : '#d8323f')) + g(26, 18, 30, .55, E.rbc(d ? '#ffd7d2' : '#c42a3a')) + g(-6, 34, -20, .45, E.rbc(d ? '#ffd7d2' : '#e0505a'));

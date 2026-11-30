@@ -6,7 +6,6 @@ const id = process.argv[2], scale = +(process.argv[3] || 2);
 const products = fs.readFileSync(path.join(__dirname, 'products.js'), 'utf8');
 const folder = products.match(new RegExp(`['"]?${id.replace(/[-]/g, '\\-')}['"]?\\s*:\\s*\\{\\s*folder:\\s*'([^']+)'`))[1];
 const out = path.join(__dirname, '..', folder, 'final');
-const NAMES = { s1: '01-hero-main-white', s1b: '01b-hero', s2: '02-benefits', s3: '03-features', s4: '04-formula', s5: '05-how-it-works', s6: '06-spray-vs-tablets', s7: '07-how-to-use', s8: '08-flavours' };
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
@@ -17,7 +16,8 @@ const NAMES = { s1: '01-hero-main-white', s1b: '01b-hero', s2: '02-benefits', s3
   await p.goto('file://' + path.join(__dirname, 'template.html') + '?p=' + id);
   await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
   await p.waitForTimeout(300);
-  for (const [sid, name] of Object.entries(NAMES)) {
+  const pages = await p.evaluate(() => window.PAGES);   // [[slide id, file name], ...] from kit.js
+  for (const [sid, name] of pages) {
     await (await p.$('#' + sid)).screenshot({ path: path.join(out, name + '.png') });
   }
   await b.close();

@@ -59,15 +59,24 @@
     heart: '<path d="M24 40S9 31 9 19.6A8.4 8.4 0 0 1 24 14.4a8.4 8.4 0 0 1 15 5.2C39 31 24 40 24 40z"/>',
     bed: '<path d="M4 38V12M4 30h40v8M44 30v-6a6 6 0 0 0-6-6H20v12"/><circle cx="12" cy="23" r="4"/>',
     star: '<path d="M24 5l5.6 11.6L42 18.4l-9 8.8 2.2 12.6L24 34l-11.2 5.8L15 27.2l-9-8.8 12.4-1.8z"/>',
+    fizz: '<path d="M12 10h24l-3 32H15z"/><path d="M14 20h20"/><circle cx="21" cy="30" r="2.5"/><circle cx="27" cy="25" r="2"/><circle cx="26" cy="35" r="2.6"/><path d="M24 4v4M18 6l2 3M30 6l-2 3"/>',
+    user: '<circle cx="24" cy="15" r="8"/><path d="M8 42c0-9 7-15 16-15s16 6 16 15"/>',
+    cup: '<path d="M10 14h24v14a12 12 0 0 1-24 0z"/><path d="M34 18h3a5 5 0 0 1 0 10h-3"/><path d="M18 4c-2 3 2 5 0 8M26 4c-2 3 2 5 0 8"/>',
     relax: '<path d="M8 30c4-4 8-4 12 0s8 4 12 0 6-4 8-2"/><path d="M8 38c4-4 8-4 12 0s8 4 12 0 6-4 8-2"/><path d="M18 18c0-6 6-10 12-10-1 7-5 11-12 10z"/>'
   };
   const icon = (k, cls = 'icon', style = '') => `<div class="${cls}" style="${style}"><svg viewBox="0 0 48 48">${I[k]}</svg></div>`;
-  const bottle = (f = 'original') => `<img class="bottle" src="${ASSET}bottle-${f}.png" alt="">`;
+  const bottle = (f = 'original') => P.cutout
+    // photo cut-out: same visual height as the spray bottle (2.73 x box width), centred in the box
+    ? `<div style="container-type:inline-size;width:100%"><img src="${ASSET}${P.cutout}" alt="" style="display:block;height:calc(100cqw * ${(2.73 * (P.productHeight || 1)).toFixed(3)});width:auto;max-width:none;position:relative;left:50%;transform:translateX(-50%)"></div>`
+    : `<img class="bottle" src="${ASSET}bottle-${f}.png" alt="">`;
   const esc = s => s.replace(/&(?!amp;|nbsp;|lt;|gt;)/g, '&amp;');
 
   /* ---------- slides ---------- */
   const S = {};
-  S.s1 = () => `<div class="shadow" style="left:180px;top:850px;width:640px;height:60px"></div>
+  S.s1 = () => P.cutout
+    ? `<div class="shadow" style="left:250px;top:850px;width:500px;height:60px"></div>
+    <img src="${ASSET}${P.cutout}" alt="" style="position:absolute;left:50%;top:${P.heroTop || 100}px;height:${P.heroHeight || 790}px;transform:translateX(-50%)">`
+    : `<div class="shadow" style="left:180px;top:850px;width:640px;height:60px"></div>
     <img src="${ASSET}pack-hero.png" alt="" style="position:absolute;left:205px;top:105px;width:590px">`;
   S.s1b = S.s1;
 
@@ -76,7 +85,7 @@
       <div class="eyebrow">${P.s2.eyebrow}</div>
       <h1 class="h" style="margin-top:18px">${P.s2.headline}</h1>
       <div style="margin-top:${P.s2.items.length > 3 ? 44 : P.s2.headline.split('<br>').length > 2 ? 64 : 110}px;display:flex;flex-direction:column;gap:${P.s2.items.length > 3 ? 24 : 38}px">
-        ${P.s2.items.map(([ic, t, s]) => `<div style="display:flex;gap:24px;align-items:center">${icon(ic, 'icon', P.s2.items.length > 3 ? 'width:74px;height:74px' : '')}<div><div style="font-size:${P.s2.items.length > 3 ? 26 : 28}px;font-weight:700">${esc(t)}</div><div class="sub" style="${P.s2.items.length > 3 ? 'font-size:20px' : ''}">${esc(s)}</div></div></div>`).join('')}
+        ${P.s2.items.map(([ic, t, s]) => `<div style="display:flex;gap:24px;align-items:center">${icon(ic, 'icon', P.s2.items.length > 3 ? 'width:74px;height:74px' : '')}<div><div style="font-size:${P.s2.items.length > 3 ? 26 : 28}px;font-weight:700">${esc(t)}</div>${s ? `<div class="sub" style="${P.s2.items.length > 3 ? 'font-size:20px' : ''}">${esc(s)}</div>` : ''}</div></div>`).join('')}
       </div>
     </div>
     <div class="shadow" style="left:590px;top:900px;width:340px;height:50px"></div>
@@ -89,30 +98,33 @@
       <h1 class="h" style="margin-top:14px;font-size:58px">${P.s3.headline}</h1>
     </div>
     <div style="position:absolute;left:60px;right:60px;top:215px;display:grid;grid-template-columns:1fr 1fr;gap:30px">
-      <div class="card" style="grid-column:1/3;display:flex;gap:26px;align-items:center;padding:30px 32px">${icon(P.s3.wide[0], 'icon', 'width:68px;height:68px')}<div><div class="ct">${esc(P.s3.wide[1])}</div>${P.s3.wide[2] ? `<div class="cs">${esc(P.s3.wide[2])}</div>` : ''}</div></div>
-      ${P.s3.cards.map(([ic, t, s]) => `<div class="card" style="padding:34px 32px">${icon(ic, 'icon', 'width:68px;height:68px;margin-bottom:14px')}<div class="ct">${esc(t)}</div><div class="cs">${esc(s)}</div></div>`).join('')}
+      ${P.s3.wide ? `<div class="card" style="grid-column:1/3;display:flex;gap:26px;align-items:center;padding:30px 32px">${icon(P.s3.wide[0], 'icon', 'width:68px;height:68px')}<div><div class="ct">${esc(P.s3.wide[1])}</div>${P.s3.wide[2] ? `<div class="cs">${esc(P.s3.wide[2])}</div>` : ''}</div></div>` : ''}
+      ${P.s3.cards.map(([ic, t, s]) => `<div class="card" style="padding:${P.s3.wide ? 34 : 54}px 32px">${icon(ic, 'icon', 'width:68px;height:68px;margin-bottom:14px')}<div class="ct">${esc(t)}</div><div class="cs">${esc(s)}</div></div>`).join('')}
     </div>`;
 
   S.s4 = () => {
-    const n = P.s4.tiles.length, size = n > 3 ? 92 : n > 2 ? (P.s4.sub ? 100 : 108) : n > 1 ? 124 : 150, top = (n > 3 ? 310 : n > 1 ? 340 : 430) + (P.s4.sub ? 44 : 0);
+    const n = (P.s4.tiles || []).length, size = n > 3 ? 92 : n > 2 ? (P.s4.sub ? 100 : 108) : n > 1 ? 124 : 150, top = (n > 3 ? 310 : n > 1 ? 340 : 430) + (P.s4.sub ? 44 : 0);
     const tile = ([sym, label, dose]) => {
       const inner = sym[0] === '@' ? `<svg viewBox="0 0 48 48" style="width:${size * .5}px;height:${size * .5}px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">${I[sym.slice(1)]}</svg>`
         : `<span style="font:800 ${sym.length > 3 ? size * .24 : sym.length > 2 ? size * .3 : size * .42}px 'Inter Display',Inter">${sym}</span>`;
       return `<div style="display:flex;align-items:center;gap:26px;color:#fff">
         <div style="width:${size}px;height:${size}px;border-radius:${size * .23}px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;flex:none">${inner}</div>
-        <div><b style="font-size:${n > 3 ? 32 : n > 1 ? 36 : 42}px;font-weight:700">${label}</b>${dose ? `<div style="font-size:24px;font-weight:600;color:rgba(255,255,255,.85);margin-top:6px">${dose}</div>` : ''}</div></div>`;
+        <div style="${P.cutout ? 'max-width:360px' : ''}"><b style="font-size:${n > 3 ? 32 : n > 1 ? 36 : 42}px;font-weight:700">${label}</b>${dose ? `<div style="font-size:24px;font-weight:600;color:rgba(255,255,255,.85);margin-top:6px">${dose}</div>` : ''}</div></div>`;
     };
     return `<div style="position:absolute;left:60px;top:70px;width:560px;color:#fff">
         <div class="eyebrow" style="color:rgba(255,255,255,.85)">The formula</div>
-        <h1 class="h" style="color:#fff;margin-top:16px">${P.s4.headline}</h1>
+        <h1 class="h" style="color:#fff;margin-top:16px${P.s4.headlineSize ? `;font-size:${P.s4.headlineSize}px;line-height:1.12` : ''}">${P.s4.headline}</h1>
         ${P.s4.sub ? `<div style="margin-top:16px;font-size:22px;line-height:1.35;font-weight:600;color:rgba(255,255,255,.88);max-width:520px">${P.s4.sub}</div>` : ''}
+        ${P.s4.chips ? `<div style="margin-top:34px;font-size:16px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8)">Key ingredients</div>
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px">${P.s4.chips.map(c => `<span style="padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);font-weight:700;font-size:22px">${c}</span>`).join('')}</div>` : ''}
+        ${P.s4.facts ? `<div style="margin-top:30px;display:flex;flex-direction:column;gap:16px">${P.s4.facts.map(([ic, t]) => `<div style="display:flex;align-items:center;gap:16px;font-size:23px;font-weight:600">${icon(ic, 'icon', 'width:52px;height:52px;background:rgba(255,255,255,.2);box-shadow:none')}<span>${t}</span></div>`).join('')}</div>` : ''}
       </div>
       <div style="position:absolute;left:60px;top:${top}px;display:flex;flex-direction:column;gap:${n > 3 ? 8 : 18}px">
-        ${P.s4.tiles.map(tile).join(`<div style="font-size:${n > 3 ? 32 : 40}px;font-weight:300;color:#fff;margin-left:${size / 2 - 10}px;line-height:1">+</div>`)}
+        ${(P.s4.tiles || []).map(tile).join(`<div style="font-size:${n > 3 ? 32 : 40}px;font-weight:300;color:#fff;margin-left:${size / 2 - 10}px;line-height:1">+</div>`)}
       </div>
       <div class="shadow" style="left:560px;top:880px;width:400px;height:60px;background:radial-gradient(closest-side,rgba(0,0,0,.4),rgba(0,0,0,0))"></div>
       <div style="position:absolute;left:610px;top:150px;width:290px">${bottle()}</div>
-      <div style="position:absolute;left:60px;bottom:58px;background:#fff;color:${C.accent};border-radius:999px;padding:16px 30px;font-weight:800;font-size:24px">${P.s4.badge}</div>`;
+      ${P.s4.badge ? `<div style="position:absolute;left:60px;bottom:58px;background:#fff;color:${C.accent};border-radius:999px;padding:16px 30px;font-weight:800;font-size:24px">${P.s4.badge}</div>` : ''}`;
   };
 
   S.s5 = () => {
@@ -132,20 +144,23 @@
 
   S.s6 = () => {
     const longest = Math.max(...P.s6.pros.concat(P.s6.cons).map(t => t.length));
-    const fs = longest > 38 ? 19 : 21, top = longest > 38 ? 660 : 700;
+    const many = Math.max(P.s6.pros.length, P.s6.cons.length) > 3;
+    const fs = many ? 18 : longest > 38 ? 19 : 21, top = many ? (P.cutout ? 572 : 540) : longest > 38 ? 660 : 700;
+    const bw = many ? (P.cutout ? 128 : 104) : 145, ttl = t => `font-size:${t.length > 24 ? 24 : 30}px`;
+    const leftTitle = P.s6.title || P.short + ' Oral Spray', rightTitle = P.s6.vsTitle || 'Tablets';
     const li = (arr, ok) => arr.map(t => `<li style="font-size:${fs}px;line-height:1.28;padding-left:42px;position:relative;${ok ? '' : 'color:#5d6278'}"><span style="position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;${ok ? `background:#fff;color:${C.accent}` : 'background:#e1e3ea;color:#8a8fa3'}">${ok ? '✓' : '✕'}</span>${esc(t)}</li>`).join('');
     const tablets = `<svg viewBox="0 0 260 340" style="width:100%"><g fill="#fff" stroke="#c7cbd8" stroke-width="2"><rect x="20" y="20" width="220" height="300" rx="22" fill="#e9ebf1"/>
       ${[0, 1, 2, 3].map(r => [0, 1].map(c => `<ellipse cx="${80 + c * 100}" cy="${70 + r * 68}" rx="40" ry="24"/><line x1="${48 + c * 100}" y1="${70 + r * 68}" x2="${112 + c * 100}" y2="${70 + r * 68}" stroke="#dde0e8"/>`).join('')).join('')}</g></svg>`;
-    return `<div style="position:absolute;left:0;right:0;top:56px;text-align:center"><div class="eyebrow">Spray vs tablets</div>
-        <h1 class="h" style="font-size:56px;margin-top:12px">Why choose an <em>oral spray?</em></h1></div>
+    return `<div style="position:absolute;left:0;right:0;top:56px;text-align:center"><div class="eyebrow">${P.s6.eyebrow || 'Spray vs tablets'}</div>
+        <h1 class="h" style="font-size:56px;margin-top:12px">${P.s6.heading || 'Why choose an <em>oral spray?</em>'}</h1></div>
       <div style="position:absolute;left:50px;top:230px;width:440px;height:700px;border-radius:34px;background:linear-gradient(170deg,${C.b},${C.a});box-shadow:0 24px 50px ${rgba(A, .3)}"></div>
       <div style="position:absolute;left:510px;top:230px;width:440px;height:700px;border-radius:34px;background:#f3f4f8;border:1.5px solid #e3e5ee"></div>
-      <div style="position:absolute;left:198px;top:${top - 442}px;width:145px">${bottle()}</div>
-      <div style="position:absolute;left:600px;top:290px;width:260px">${tablets}</div>
+      <div style="position:absolute;left:${many ? 270 - bw / 2 : 198}px;top:${many ? (P.cutout ? 244 : 250) : top - 442}px;width:${bw}px">${bottle()}</div>
+      <div style="position:absolute;left:${many ? 635 : 600}px;top:${many ? 262 : 290}px;width:${many ? 190 : 260}px">${tablets}</div>
       <div style="position:absolute;left:80px;top:${top}px;width:390px;color:#fff">
-        <div style="font-size:30px;font-weight:800;margin-bottom:18px">${P.s6.title || P.short + ' Oral Spray'}</div><ul style="list-style:none;display:flex;flex-direction:column;gap:14px">${li(P.s6.pros, true)}</ul></div>
+        <div style="${ttl(leftTitle)};font-weight:800;margin-bottom:18px">${leftTitle}</div><ul style="list-style:none;display:flex;flex-direction:column;gap:14px">${li(P.s6.pros, true)}</ul></div>
       <div style="position:absolute;left:540px;top:${top}px;width:390px">
-        <div style="font-size:30px;font-weight:800;margin-bottom:18px;color:#454b63">Tablets</div><ul style="list-style:none;display:flex;flex-direction:column;gap:14px">${li(P.s6.cons, false)}</ul></div>`;
+        <div style="${ttl(rightTitle)};font-weight:800;margin-bottom:18px;color:#454b63">${rightTitle}</div><ul style="list-style:none;display:flex;flex-direction:column;gap:14px">${li(P.s6.cons, false)}</ul></div>`;
   };
 
   S.s7 = () => {
@@ -153,12 +168,34 @@
     const mist = `<svg viewBox="0 0 200 160" style="width:100%">${Array.from({ length: 60 }, () => { const a = (-38 + rnd() * 58) * Math.PI / 180, d = 20 + rnd() * 150; return `<circle cx="${10 + Math.cos(a) * d}" cy="${110 + Math.sin(a) * d}" r="${1.5 + rnd() * 3.5}" fill="${C.b}" opacity="${(0.6 - d / 400).toFixed(2)}"/>`; }).join('')}</svg>`;
     const steps = P.steps || [['spray', '6 puffs / day', 'Spray directly into the mouth'], ['clock', 'Any time of day', 'Take at any time of the day'], ['nowater', 'No food or water', 'No food or water required']];
     return `<div style="position:absolute;left:0;right:0;top:60px;text-align:center"><div class="eyebrow">How to use</div>
-        <h1 class="h" style="font-size:60px;margin-top:12px">Just <em>spray</em> &amp; go</h1></div>
+        <h1 class="h" style="font-size:60px;margin-top:12px">${(P.s7 && P.s7.headline) || 'Just <em>spray</em> &amp; go'}</h1></div>
       <div style="position:absolute;left:390px;top:200px;width:220px">${bottle()}</div>
-      <div style="position:absolute;left:489px;top:128px;width:200px">${mist}</div>
+      ${P.s7 && P.s7.mist === false ? '' : `<div style="position:absolute;left:489px;top:128px;width:200px">${mist}</div>`}
       <div style="position:absolute;left:50px;right:50px;top:690px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
         ${steps.map(([ic, b, s]) => `<div style="background:#fff;border-radius:28px;padding:28px 20px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 14px 34px ${rgba(A, .08)}">${icon(ic, 'icon', 'margin-bottom:8px')}<b style="font-size:26px">${b}</b><span style="font-size:18px;color:var(--muted)">${s}</span></div>`).join('')}
       </div>`;
+  };
+
+  // list page: product on the left, a card per item on the right (who should use it, formats, ingredients)
+  S.list = key => {
+    const L = P.lists[key], n = L.items.length, tight = n > 4;
+    return `<div style="position:absolute;left:0;right:0;top:52px;text-align:center"><div class="eyebrow">${L.eyebrow}</div>
+        <h1 class="h" style="font-size:54px;margin-top:12px">${L.headline}</h1></div>
+      <div class="shadow" style="left:60px;top:905px;width:300px;height:50px"></div>
+      <div style="position:absolute;left:85px;top:225px;width:250px">${bottle()}</div>
+      <div style="position:absolute;left:400px;right:50px;top:${tight ? 190 : 205}px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:${tight ? 14 : 20}px">
+        ${L.items.map(([ic, t, s]) => `<div class="card" style="display:flex;gap:20px;padding:${tight ? 20 : 26}px 26px;align-items:center">${icon(ic, 'icon', `width:${tight ? 54 : 60}px;height:${tight ? 54 : 60}px`)}<div><div class="ct" style="font-size:${tight ? 22 : 24}px">${esc(t)}</div>${s ? `<div class="cs">${esc(s)}</div>` : ''}</div></div>`).join('')}
+      </div>`;
+  };
+
+  // closing page: headline (tagline or "available in ...") over a large product, optional pill
+  S.closing = key => {
+    const K = P.closings[key];
+    return `<div style="position:absolute;left:0;right:0;top:64px;text-align:center"><div class="eyebrow">${K.eyebrow || ''}</div>
+        <h1 class="h" style="font-size:${K.size || 56}px;line-height:1.1;margin-top:14px">${K.headline}</h1>
+        ${K.chip ? `<div style="display:inline-block;margin-top:24px;background:linear-gradient(135deg,${C.a},${C.b});color:#fff;font-weight:800;font-size:24px;padding:14px 30px;border-radius:999px">${K.chip}</div>` : ''}</div>
+      <div class="shadow" style="left:330px;top:915px;width:340px;height:50px"></div>
+      <div style="position:absolute;left:${500 - (K.w || 200) / 2}px;top:${K.top || 330}px;width:${K.w || 200}px">${bottle()}</div>`;
   };
 
   const FL = [['Strawberry', 'strawberry', '#f0647d', '#c42a4a', '#fde8ec'], ['Mint', 'mint', '#3cc79a', '#138a65', '#e3f7f0'], ['Orange', 'orange', '#ffa53d', '#e46a0c', '#fff0de'], ['Mango', 'mango', '#ffd04a', '#e59a00', '#fff6d6']];
@@ -178,11 +215,17 @@
     s4: `radial-gradient(circle at 70% 55%,${mix(B, '#ffffff', .15)} 0,${mix(A, B, .45)} 55%,${C.deep} 100%)`,
     s5: `linear-gradient(180deg,#fff 0,${C.tint} 100%)`, s6: '#fff', s7: `linear-gradient(160deg,${C.tint} 0%,${C.tint2} 100%)`, s8: '#fff'
   };
+  // pages: [slide id, layout, output file, motif spots, data key]
+  const SPRAY_PAGES = [['s1', 's1', '01-hero-main-white'], ['s1b', 's1b', '01b-hero'], ['s2', 's2', '02-benefits'], ['s3', 's3', '03-features'],
+    ['s4', 's4', '04-formula'], ['s5', 's5', '05-how-it-works'], ['s6', 's6', '06-spray-vs-tablets'], ['s7', 's7', '07-how-to-use'], ['s8', 's8', '08-flavours']];
+  const PAGES = P.pages || SPRAY_PAGES;
+  window.PAGES = PAGES.map(p => [p[0], p[2]]);
+  const BGT = { list: BG.s5, closing: BG.s7 };
   const root = document.getElementById('root');
-  ['s1', 's1b', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach(id => {
+  PAGES.forEach(([id, type, , , key]) => {
     const sec = document.createElement('section');
-    sec.className = 'slide'; sec.id = id; sec.style.background = BG[id];
-    sec.innerHTML = S[id]();
+    sec.className = 'slide'; sec.id = id; sec.style.background = BG[type] || BGT[type];
+    sec.innerHTML = S[type](key);
     root.appendChild(sec);
   });
 
@@ -233,10 +276,10 @@
   const layer = (el, svg, w = 1000, h = 1000) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('class', 'deco'); s.setAttribute('preserveAspectRatio', 'none'); s.innerHTML = svg; el.insertBefore(s, el.firstChild); };
   const MOTIF = window.MOTIFS ? window.MOTIFS(q.get('p'), C) : null;
-  ['s1', 's1b', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach(id => {
+  PAGES.forEach(([id, type, , spots]) => {
     const t = forced || MIX[id];
     // benefit-themed background for the product (default), generic theme otherwise
-    const art = (!forced && MOTIF && MOTIF[id]) || (THEME[t] && THEME[t][id]);
+    const art = (!forced && MOTIF && MOTIF[spots || id]) || (THEME[t] && THEME[t][id]);
     if (art) layer(document.getElementById(id), art);
     if (id === 's8' && t === 'fruit') document.querySelectorAll('#s8 .flv').forEach(c => layer(c, THEME.fruit.card[c.dataset.flavour], 218, 690));
   });
