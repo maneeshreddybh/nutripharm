@@ -68,10 +68,16 @@
     relax: '<path d="M8 30c4-4 8-4 12 0s8 4 12 0 6-4 8-2"/><path d="M8 38c4-4 8-4 12 0s8 4 12 0 6-4 8-2"/><path d="M18 18c0-6 6-10 12-10-1 7-5 11-12 10z"/>'
   };
   const icon = (k, cls = 'icon', style = '') => `<div class="${cls}" style="${style}"><svg viewBox="0 0 48 48">${I[k]}</svg></div>`;
-  const bottle = (f = 'original') => P.cutout
+  const bottle = (f = 'original', k = 1) => P.cutout
     // photo cut-out: same visual height as the spray bottle (2.73 x box width), centred in the box
-    ? `<div style="container-type:inline-size;width:100%"><img src="${ASSET}${P.cutout}" alt="" style="display:block;height:calc(100cqw * ${(2.73 * (P.productHeight || 1)).toFixed(3)});width:auto;max-width:none;position:relative;left:50%;transform:translateX(-50%)"></div>`
+    ? `<div style="container-type:inline-size;width:100%"><img src="${ASSET}${P.cutout}" alt="" style="display:block;height:calc(100cqw * ${(2.73 * (P.productHeight || 1) * k).toFixed(3)});width:auto;max-width:none;position:relative;left:50%;transform:translateX(-50%)"></div>`
     : `<img class="bottle" src="${ASSET}bottle-${f}.png" alt="">`;
+  // product photo standing on its shadow: for cut-outs the box is bottom-aligned at `bottom`
+  const stand = (left, top, width, bottom, kk = 1) => {
+    if (!P.cutout || !P.anchorBottom) return `<div style="position:absolute;left:${left}px;top:${top}px;width:${width}px">${bottle('original', kk)}</div>`;
+    const h = width * 2.73 * (P.productHeight || 1) * kk;
+    return `<div style="position:absolute;left:${left}px;top:${Math.round(Math.max(top, bottom - h))}px;width:${width}px">${bottle('original', kk)}</div>`;
+  };
   const esc = s => s.replace(/&(?!amp;|nbsp;|lt;|gt;)/g, '&amp;');
 
   /* ---------- slides ---------- */
@@ -92,7 +98,7 @@
       </div>
     </div>
     <div class="shadow" style="left:590px;top:900px;width:340px;height:50px"></div>
-    <div style="position:absolute;left:620px;top:160px;width:280px">${bottle()}</div>
+    ${stand(620, 160, 280, 905)}
     <div class="brandmark">VIVID<span>NUTRIPHARM</span></div>`;
 
   S.s3 = () => `<div class="band" style="height:260px;background:var(--tint)"></div>
@@ -126,7 +132,7 @@
         ${(P.s4.tiles || []).map(tile).join(`<div style="font-size:${n > 3 ? 32 : 40}px;font-weight:300;color:#fff;margin-left:${size / 2 - 10}px;line-height:1">+</div>`)}
       </div>
       <div class="shadow" style="left:560px;top:880px;width:400px;height:60px;background:radial-gradient(closest-side,rgba(0,0,0,.4),rgba(0,0,0,0))"></div>
-      <div style="position:absolute;left:610px;top:150px;width:290px">${bottle()}</div>
+      ${stand(610, 150, 290, 888, P.s4.productScale || 1)}
       ${P.s4.badge ? `<div style="position:absolute;left:60px;bottom:58px;background:#fff;color:${C.accent};border-radius:999px;padding:16px 30px;font-weight:800;font-size:24px">${P.s4.badge}</div>` : ''}`;
   };
 
@@ -139,7 +145,7 @@
         ${pts.map(([ic, t, s]) => `<div class="card" style="padding:32px 30px;min-height:355px">${icon(ic, 'icon', 'width:68px;height:68px;margin-bottom:18px')}<div class="ct" style="font-size:28px">${esc(t)}</div><div class="cs" style="font-size:21px;margin-top:12px">${esc(s)}</div></div>`).join('')}</div>`;
     }
     return head + `<div class="shadow" style="left:60px;top:905px;width:300px;height:50px"></div>
-      <div style="position:absolute;left:85px;top:225px;width:250px">${bottle()}</div>
+      ${stand(85, 225, 250, 912)}
       <div style="position:absolute;left:400px;right:50px;top:200px;display:flex;flex-direction:column;gap:22px">
         ${pts.map(([ic, t, s]) => `<div class="card" style="display:flex;gap:22px;padding:28px 28px;align-items:flex-start">${icon(ic, 'icon', 'width:64px;height:64px')}<div><div class="ct">${esc(t)}</div><div class="cs">${esc(s)}</div></div></div>`).join('')}
       </div>`;
@@ -186,7 +192,7 @@
         <h1 class="h" style="font-size:54px;margin-top:12px">${L.headline}</h1>
         ${L.sub ? `<div style="margin-top:12px;font-size:26px;font-weight:600;color:var(--accent)">${L.sub}</div>` : ''}</div>
       <div class="shadow" style="left:60px;top:905px;width:300px;height:50px"></div>
-      <div style="position:absolute;left:85px;top:${L.sub ? 245 : 225}px;width:250px">${bottle()}</div>
+      ${stand(85, L.sub ? 245 : 225, 250, 912)}
       <div style="position:absolute;left:400px;right:50px;top:${(tight ? 190 : 205) + (L.sub ? 40 : 0)}px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:${tight ? 14 : 20}px">
         ${L.items.map(([ic, t, s]) => `<div class="card" style="display:flex;gap:20px;padding:${tight ? 20 : 26}px 26px;align-items:center">${icon(ic, 'icon', `width:${tight ? 54 : 60}px;height:${tight ? 54 : 60}px`)}<div><div class="ct" style="font-size:${tight ? 22 : 24}px">${esc(t)}</div>${s ? `<div class="cs">${esc(s)}</div>` : ''}</div></div>`).join('')}
       </div>`;
@@ -199,7 +205,7 @@
         <h1 class="h" style="font-size:${K.size || 56}px;line-height:1.1;margin-top:14px">${K.headline}</h1>
         ${K.chip ? `<div style="display:inline-block;margin-top:24px;background:linear-gradient(135deg,${C.a},${C.b});color:#fff;font-weight:800;font-size:24px;padding:14px 30px;border-radius:999px">${K.chip}</div>` : ''}</div>
       <div class="shadow" style="left:330px;top:915px;width:340px;height:50px"></div>
-      <div style="position:absolute;left:${500 - (K.w || 200) / 2}px;top:${K.top || 330}px;width:${K.w || 200}px">${bottle()}</div>`;
+      ${stand(500 - (K.w || 200) / 2, K.top || 330, K.w || 200, 922)}`;
   };
 
   // extraction process page: two extraction cards joined by "+", then the result

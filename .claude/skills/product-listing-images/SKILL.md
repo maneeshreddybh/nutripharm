@@ -52,7 +52,13 @@ and push there; merge to `main` only when the user says so (fast-forward:
      `l1`/`l2`, icon from `render_packs.js` ICONS, two-colour `grad`), run
      `python3 build_packs.py source-cutout.png && node render_packs.js && python3 export_packs.py`
      in that folder, then add the id/folder to `FOLDER` in `listing-kit/make_assets.py` and run it.
-   - *User supplies a new photo* → same cut-out route as the first bullet.
+   - *User supplies a new photo* → same cut-out route as the first bullet. **Always check the logo on the
+     label**: AI-made product shots often print a wrong "ViVID" (dotted i). Swap it for the real logo
+     (`assets/wp/uploads/2026/08/ChatGPT-Image-Aug-6-2026-08_48_23-AM.webp`, green leaf-V) with
+     `product-images/tincture-packs/swap_logo.py <photo> x0 y0 x1 y1 dark|light <out> [crop]` – it upscales 3×,
+     erases the old logo and places the right one (`light` = cream letters for dark labels). Find the box with a
+     gridded zoom of the label. Remove loose props (rocks, moss, stray leaves) from the cut-out, and for wide
+     product photos set `productHeight` ≈0.55, `anchorBottom: true`, `heroHeight: 700` so they stand on the shadow.
 
 4. **Add the product config** to `product-images/listing-kit/products.js` (copy the nearest
    existing product of the same category and edit). Keys:

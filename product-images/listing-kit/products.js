@@ -458,7 +458,7 @@ window.PRODUCTS = {
   /* ================= Mushroom tinctures (mushroom-tinctures.html) ================= */
   'cordy-amrit': {
     folder: 'cordy-amrit-tincture', galleryId: 'cordy-amrit', name: 'Cordyceps Tincture', short: 'Cordyceps Tincture',
-    colours: { a: '#9a4a12', b: '#e39a3c' }, particles: ['C'], cutout: 'product.png', productHeight: .95,
+    colours: { a: '#9a4a12', b: '#e39a3c' }, particles: ['C'], cutout: 'product.png', productHeight: .56, anchorBottom: true, heroHeight: 700, heroTop: 130,
     process: { eyebrow: 'How it’s made', headline: 'Ultrasonic <em>dual extraction</em>',
       sub: 'High-frequency sound waves gently open the mushroom’s tough cell walls',
       headlines: { flow: 'From mushroom to <em>full-spectrum</em>', split: 'Two extractions. <em>One tincture.</em>', bands: 'Every compound, <em>captured</em>' },
@@ -479,7 +479,7 @@ window.PRODUCTS = {
     s3: { eyebrow: 'Why our Cordyceps tincture', headline: 'Formulated to fit <em>your brand</em>',
       cards: [['mushroom', 'Cordyceps Mushroom Extract', 'Formulated with Cordyceps extract to support energy, stamina and endurance.'],
               ['drop', 'Glycerol-Based Liquid Delivery', 'Designed for convenient oral administration in an easy-to-use liquid format.'], ['shield', 'FSSAI | ISO | GMP', 'Manufactured in certified quality-controlled facilities.'], ['sliders', 'Customizable Strength & Formulation', 'Tailored extract concentration and formulation to meet brand requirements.']] },
-    s4: { headline: 'A concentrated<br>liquid extract', tiles: [['1:4', 'Extract strength', 'Concentrated Cordyceps liquid extract']] },
+    s4: { headline: 'A concentrated<br>liquid extract', productScale: .74, tiles: [['1:4', 'Extract strength', 'Concentrated Cordyceps liquid extract']] },
     s5: { eyebrow: 'Everyday support', headline: 'Energy made <em>simple</em>',
       points: [['drop', 'Convenient Liquid Delivery', 'Designed for convenient oral administration in an easy-to-use liquid format.'],
                ['mushroom', 'Cordyceps Mushroom Extract', 'Formulated with Cordyceps extract to support energy, endurance and vitality.'],
@@ -495,12 +495,12 @@ window.PRODUCTS = {
       who: { eyebrow: 'Who should use it?', headline: 'Made for <em>active lives</em>',
         items: [['bolt', 'Active individuals looking to support energy'], ['run', 'Fitness enthusiasts seeking endurance and stamina support'],
                 ['muscle', 'Individuals with demanding physical activity routines'], ['mushroom', 'Adults interested in functional mushroom wellness']] } },
-    closings: { tagline: { eyebrow: 'Cordyceps tincture', headline: 'Boost your energy.<br>Build your stamina.<br><em>Elevate your performance.</em>', size: 50, w: 215, top: 330 } }
+    closings: { tagline: { eyebrow: 'Cordyceps tincture', headline: 'Boost your energy.<br>Build your stamina.<br><em>Elevate your performance.</em>', size: 50, w: 330, top: 340 } }
   },
 
   'lions-mane': {
     folder: 'lions-mane-tincture', galleryId: 'lions-mane', name: 'Lion’s Mane Tincture', short: 'Lion’s Mane Tincture',
-    colours: { a: '#55703a', b: '#a9b86a' }, particles: ['L'], cutout: 'product.png', productHeight: .9,
+    colours: { a: '#55703a', b: '#a9b86a' }, particles: ['L'], cutout: 'product.png', productHeight: .56, anchorBottom: true, heroHeight: 700, heroTop: 130,
     process: { eyebrow: 'How it’s made', headline: 'Ultrasonic <em>dual extraction</em>',
       sub: 'High-frequency sound waves gently open the mushroom’s tough cell walls',
       headlines: { flow: 'From mushroom to <em>full-spectrum</em>', split: 'Two extractions. <em>One tincture.</em>', bands: 'Every compound, <em>captured</em>' },
@@ -538,12 +538,12 @@ window.PRODUCTS = {
       who: { eyebrow: 'Who should use it?', headline: 'Made for <em>focused minds</em>',
         items: [['brain', 'Individuals looking to support cognitive wellness'], ['target', 'Professionals maintaining focus and concentration'],
                 ['star', 'Students supporting mental performance'], ['user', 'Adults interested in brain and memory wellness']] } },
-    closings: { tagline: { eyebrow: 'Lion’s Mane tincture', headline: 'Sharpen your focus.<br>Support your mind.<br><em>Elevate your clarity.</em>', size: 50, w: 215, top: 330 } }
+    closings: { tagline: { eyebrow: 'Lion’s Mane tincture', headline: 'Sharpen your focus.<br>Support your mind.<br><em>Elevate your clarity.</em>', size: 50, w: 330, top: 340 } }
   },
 
   reishi: {
     folder: 'reishi-tincture', galleryId: 'reishi', name: 'Reishi Tincture', short: 'Reishi Tincture',
-    colours: { a: '#7a1d1d', b: '#c2452d' }, particles: ['R'], cutout: 'product.png', productHeight: .9,
+    colours: { a: '#7a1d1d', b: '#c2452d' }, particles: ['R'], cutout: 'product.png', productHeight: .56, anchorBottom: true, heroHeight: 700, heroTop: 130,
     process: { eyebrow: 'How it’s made', headline: 'Ultrasonic <em>dual extraction</em>',
       sub: 'High-frequency sound waves gently open the mushroom’s tough cell walls',
       headlines: { flow: 'From mushroom to <em>full-spectrum</em>', split: 'Two extractions. <em>One tincture.</em>', bands: 'Every compound, <em>captured</em>' },
@@ -580,6 +580,6 @@ window.PRODUCTS = {
       who: { eyebrow: 'Who should use it?', headline: 'Made for <em>calm & balance</em>',
         items: [['relax', 'Individuals looking to support relaxation and daily wellness'], ['heart', 'People seeking support for stress balance'],
                 ['shield', 'Adults interested in immune wellness support'], ['mushroom', 'Health-conscious individuals exploring functional mushrooms']] } },
-    closings: { tagline: { eyebrow: 'Reishi tincture', headline: 'Find your balance.<br>Embrace calm.<br><em>Restore your wellness.</em>', size: 50, w: 215, top: 330 } }
+    closings: { tagline: { eyebrow: 'Reishi tincture', headline: 'Find your balance.<br>Embrace calm.<br><em>Restore your wellness.</em>', size: 50, w: 330, top: 340 } }
   }
 };
