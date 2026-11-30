@@ -43,6 +43,7 @@
     run: '<circle cx="29" cy="8" r="4"/><path d="M20 44l5-12-6-6 4-10 7 6 7 2"/><path d="M23 16l-8 2-3 7"/><path d="M25 32l8 4 2 8"/>',
     drop: '<path d="M24 5C18 14 11 21 11 29a13 13 0 0 0 26 0c0-8-7-15-13-24z"/><path d="M18 30a6 6 0 0 0 6 6"/>',
     layers: '<path d="M24 6L6 15l18 9 18-9z"/><path d="M6 24l18 9 18-9"/><path d="M6 33l18 9 18-9"/>',
+    wave: '<path d="M4 24h5l3-9 5 18 5-24 5 30 5-22 4 13 3-6h5"/>',
     drops2: '<path d="M18 8C13 16 8 21 8 27a10 10 0 0 0 20 0c0-6-5-11-10-19z"/><path d="M35 22c-3 4.5-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-6.5-6-11z"/>',
     hexes: '<path d="M18 8l11 6.4v12.8L18 33.6 7 27.2V14.4z"/><path d="M34 26l7 4v8l-7 4-7-4v-8z"/>',
     lipo: '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<circle cx="${(24 + 14.5 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(24 + 14.5 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="1.6" fill="#fff"/>`).join(''),
@@ -220,6 +221,61 @@
       <div style="position:absolute;left:0;right:0;top:860px;text-align:center"><span style="display:inline-block;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,${A},${B});color:#fff;font-weight:800;font-size:22px;letter-spacing:.05em;text-transform:uppercase">${X.result}</span></div>`;
   };
 
+  /* ---- three alternative arrangements of the extraction page ---- */
+  const pI = (k, size, col = '#fff') => `<svg viewBox="0 0 48 48" style="width:${size}px;height:${size}px;stroke:${col};fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">${I[k]}</svg>`;
+  const pHead = (h) => `<div style="position:absolute;left:0;right:0;top:48px;text-align:center"><div class="eyebrow">${P.process.eyebrow}</div>
+      <h1 class="h" style="font-size:54px;margin-top:12px">${h}</h1>
+      <div style="margin-top:12px;font-size:21px;color:var(--muted)">${P.process.sub}</div></div>`;
+  const pPill = (top) => `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><span style="display:inline-block;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,${A},${B});color:#fff;font-weight:800;font-size:22px;letter-spacing:.05em;text-transform:uppercase">${P.process.result}</span></div>`;
+
+  // 1. flow: four process steps across the top, the compounds you get in a panel below
+  S.procFlow = () => {
+    const X = P.process, xs = [140, 380, 620, 860];
+    const steps = X.steps.map(([ic, t, s], i) => `<div style="position:absolute;left:${xs[i] - 105}px;top:235px;width:210px;text-align:center">
+        <div style="position:relative;margin:0 auto;width:104px;height:104px;border-radius:50%;background:linear-gradient(145deg,${mix(i < 2 ? B : A, '#ffffff', .2)},${i < 2 ? B : A});display:grid;place-items:center;box-shadow:0 12px 26px ${rgba(A, .25)}">${pI(ic, 52)}
+          <span style="position:absolute;right:-4px;top:-4px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px">${i + 1}</span></div>
+        <div style="margin-top:16px;font-size:23px;font-weight:800">${t}</div><div style="margin-top:6px;font-size:17px;line-height:1.4;color:var(--muted)">${s}</div></div>`).join('');
+    const col = (c, x) => `<div style="position:absolute;left:${x}px;top:110px;width:400px">
+        <div style="font-size:16px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)">${c.label}</div>
+        ${c.items.map(([t, s]) => `<div style="margin-top:16px"><div style="font-size:25px;font-weight:800">${t}</div><div style="font-size:17px;line-height:1.4;color:rgba(255,255,255,.88);margin-top:4px">${s}</div></div>`).join('')}</div>`;
+    return pHead(X.headlines.flow) + `<svg style="position:absolute;left:0;top:0" width="1000" height="400"><path d="M${xs[0]} 287H${xs[3]}" stroke="${rgba(A, .35)}" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/></svg>` + steps +
+      `<div style="position:absolute;left:50px;right:50px;top:540px;height:400px;border-radius:34px;background:linear-gradient(135deg,${A},${B});color:#fff;box-shadow:0 24px 50px ${rgba(A, .3)}">
+        <div style="position:absolute;left:44px;top:36px;font-size:30px;font-weight:800">${X.resultLead}</div>
+        ${col(X.cards[0], 44)}${col(X.cards[1], 480)}
+        <div style="position:absolute;left:458px;top:120px;bottom:40px;width:2px;background:rgba(255,255,255,.3)"></div></div>`;
+  };
+
+  // 2. split: the product in the middle, water compounds on the left, alcohol compounds on the right
+  S.procSplit = () => {
+    const X = P.process;
+    const side = (c, x, align, col) => `<div style="position:absolute;left:${x}px;top:255px;width:300px;text-align:${align}">
+        <div style="display:inline-flex;align-items:center;gap:12px;flex-direction:${align === 'right' ? 'row-reverse' : 'row'}">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,${mix(col, '#ffffff', .2)},${col});display:grid;place-items:center">${pI(c.icon, 34)}</div>
+          <div style="font-size:17px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${mix(col, '#000000', .2)};max-width:180px;line-height:1.25">${c.label}</div></div>
+        ${c.items.map(([t, s]) => `<div style="margin-top:34px;padding-${align === 'right' ? 'right' : 'left'}:18px;border-${align === 'right' ? 'right' : 'left'}:4px solid ${rgba(col, .5)}"><div style="font-size:27px;font-weight:800">${t}</div><div style="font-size:18px;line-height:1.42;color:var(--muted);margin-top:6px">${s}</div></div>`).join('')}</div>`;
+    return pHead(X.headlines.split) +
+      `<div style="position:absolute;left:330px;top:300px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,${rgba(B, .28)},${rgba(B, 0)} 70%)"></div>
+      <div class="shadow" style="left:400px;top:745px;width:200px;height:34px"></div>
+      <div style="position:absolute;left:410px;top:255px;width:180px">${bottle()}</div>
+      ${side(X.cards[0], 50, 'right', B)}${side(X.cards[1], 650, 'left', A)}
+      <div style="position:absolute;left:0;right:0;top:800px;text-align:center;font-size:20px;color:var(--muted)">${X.note}</div>` + pPill(850);
+  };
+
+  // 3. bands: one wide band per extraction, then the three process facts and the result
+  S.procBands = () => {
+    const X = P.process;
+    const band = (c, top, col) => `<div style="position:absolute;left:50px;right:50px;top:${top}px;height:240px;border-radius:30px;background:#fff;border:2.5px solid ${rgba(col, .3)};box-shadow:0 16px 36px ${rgba(A, .08)}">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:210px;border-radius:28px 0 0 28px;background:linear-gradient(160deg,${mix(col, '#ffffff', .15)},${col});color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+          ${pI(c.icon, 58)}<div style="font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.25;padding:0 16px">${c.label}</div></div>
+        <div style="position:absolute;left:240px;right:30px;top:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center">
+          ${c.items.map(([t, s]) => `<div><div style="font-size:26px;font-weight:800">${t}</div><div style="font-size:18px;line-height:1.42;color:var(--muted);margin-top:8px">${s}</div></div>`).join('')}</div></div>`;
+    const facts = X.facts.map(([ic, t]) => `<div style="display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700">${icon(ic, 'icon', 'width:50px;height:50px')}<span>${t}</span></div>`).join('');
+    return pHead(X.headlines.bands) + band(X.cards[0], 215, B) +
+      `<div style="position:absolute;left:470px;top:468px;width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700;z-index:2">+</div>` +
+      band(X.cards[1], 498, A) +
+      `<div style="position:absolute;left:50px;right:50px;top:775px;display:flex;justify-content:space-between">${facts}</div>` + pPill(865);
+  };
+
   const FL = [['Strawberry', 'strawberry', '#f0647d', '#c42a4a', '#fde8ec'], ['Mint', 'mint', '#3cc79a', '#138a65', '#e3f7f0'], ['Orange', 'orange', '#ffa53d', '#e46a0c', '#fff0de'], ['Mango', 'mango', '#ffd04a', '#e59a00', '#fff6d6']];
   S.s8 = () => `<div style="position:absolute;left:0;right:0;top:60px;text-align:center"><div class="eyebrow">${P.s8.eyebrow || 'Choose your flavour'}</div>
       <h1 class="h" style="font-size:56px;margin-top:12px">${P.s8.headline}</h1></div>
@@ -240,9 +296,11 @@
   // pages: [slide id, layout, output file, motif spots, data key]
   const SPRAY_PAGES = [['s1', 's1', '01-hero-main-white'], ['s1b', 's1b', '01b-hero'], ['s2', 's2', '02-benefits'], ['s3', 's3', '03-features'],
     ['s4', 's4', '04-formula'], ['s5', 's5', '05-how-it-works'], ['s6', 's6', '06-spray-vs-tablets'], ['s7', 's7', '07-how-to-use'], ['s8', 's8', '08-flavours']];
-  const PAGES = P.pages || SPRAY_PAGES;
+  // ?pages=layoutA,layoutB renders just those layouts (for previews)
+  const PAGES = q.get('pages') ? q.get('pages').split(',').map(t => [t, t, t, 'list0']) : (P.pages || SPRAY_PAGES);
   window.PAGES = PAGES.map(p => [p[0], p[2]]);
   const BGT = { list: BG.s5, closing: BG.s7, process: `linear-gradient(180deg,${C.tint} 0%,${C.tint2} 100%)` };
+  BGT.procFlow = BGT.procSplit = BGT.procBands = BGT.process;
   const root = document.getElementById('root');
   PAGES.forEach(([id, type, , , key]) => {
     const sec = document.createElement('section');
