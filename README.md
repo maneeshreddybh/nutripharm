@@ -26,7 +26,7 @@ The static marketing website for **Vivid Nutripharm**, a nutraceutical manufactu
 ├── assets/                          # Large images are WebP (converted from PNG, same dimensions)
 │   ├── cert-orbit.css               # Styles for the certification badge orbit
 │   ├── home-hero-banner.webp        # Homepage hero background (six-step product cycle on the right)
-│   ├── product-disc.webp, cordyceps-subject.webp, product-lifecycle.webp,
+│   ├── product-disc.webp, cordyceps-subject.webp,
 │   │   certification-badges-transparent.webp
 │   ├── products/                    # Local product and hero images (sprays, tinctures, phytosomes, effervescents, Cordyceps)
 │   └── wp/                          # Files copied from the original WordPress site
