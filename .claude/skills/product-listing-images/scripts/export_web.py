@@ -3,7 +3,7 @@
 
   export_web.py gallery <final-dir> <gallery-id>
       every final/*.png except 01-hero-main-white.png (2000px), in file-name order
-      -> assets/products/gallery/<gallery-id>/01.webp, 02.webp, ... (1200px)
+      -> assets/products/gallery/<gallery-id>/01.webp, 02.webp, ... (1600px)
   export_web.py pack <transparent.png> <out.webp>
       pack cut-out -> card image, fit inside 1000x900, transparent background kept
 
@@ -26,7 +26,7 @@ def gallery(final_dir, gid):
         if im.size != (2000, 2000):
             sys.exit(f'{name}.png is {im.size}; render at scale 2 first (node render.js <id> 2)')
         path = f'{out}/{i:02d}.webp'
-        im.resize((1200, 1200), Image.LANCZOS).save(path, 'WEBP', quality=84, method=6)
+        im.resize((1600, 1600), Image.LANCZOS).save(path, 'WEBP', quality=84, method=6)
         total += os.path.getsize(path)
     print(f'{out}: {len(names)} images, {total // 1024} KB')
 

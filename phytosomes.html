@@ -607,16 +607,30 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
   #vn-phyto-page .btn-ghost:hover{background:var(--ink);color:#fff;}
   #vn-phyto-page .btn-full{width:100%;justify-content:center;}
 
-  /* ---------- HERO (white background, left text/CTA, right full image) ---------- */
+  /* ---------- HERO (soft botanical background, left text/CTA, right phytosome visual) ---------- */
   #vn-phyto-page .hero{
-    background:#ffffff;
-    padding:64px 0 0;
+    position:relative;
+    background:#eee9da url(assets/products/hero-phytosome-bg.webp) right bottom/cover no-repeat;
+    padding:64px 0 104px;
     overflow:hidden;
   }
-  #vn-phyto-page .hero-grid{
-    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  /* soft wash on the left so the text stays readable at every width */
+  #vn-phyto-page .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(246,242,232,.7) 0%,rgba(242,240,228,.35) 40%,rgba(242,240,228,0) 60%);
   }
-  #vn-phyto-page .hero-text{padding-bottom:64px;}
+  #vn-phyto-page .hero-grid{
+    position:relative;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  #vn-phyto-page .hero-text{padding-bottom:0;}
+  /* phytosome visual: transparent, feathered edges blend into the background */
+  #vn-phyto-page .hero-image{display:flex;align-items:center;justify-content:center;}
+  #vn-phyto-page .hero-image img{
+    width:140%;max-width:none;height:auto;margin:-6% -28% -6% -12%;
+    animation:phytoFloat 8s ease-in-out infinite;
+  }
+  @keyframes phytoFloat{50%{transform:translateY(-10px);}}
   #vn-phyto-page .hero-text .eyebrow{color:var(--green-deep);}
   #vn-phyto-page .hero-text h1{
     color:var(--ink);font-size:clamp(30px,3.6vw,46px);line-height:1.1;
@@ -651,27 +665,6 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
   }
   #vn-phyto-page .hero-crumb a{color:var(--charcoal-text);text-decoration:underline;text-underline-offset:3px;}
 
-  /* hero image shown plain — no card/box background, no padding,
-     no border-radius. Just the full, uncropped image, centered. */
-  #vn-phyto-page .hero-image{
-    position:relative;
-    align-self:stretch;
-    min-height:360px;
-    max-height:440px;
-    overflow:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  #vn-phyto-page .hero-image img{
-    position:static;
-    width:auto;
-    height:auto;
-    max-width:100%;
-    max-height:440px; /* keeps full image visible, no cropping */
-    object-fit:contain;
-    margin:0 auto;
-  }
   /* entrance motion */
   @keyframes cordyFadeUp{
     from{opacity:0;transform:translateY(14px);}
@@ -897,10 +890,11 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
 
   /* ---------- responsive ---------- */
   @media (max-width:900px){
-    #vn-phyto-page .hero-grid{grid-template-columns:1fr;}
-    #vn-phyto-page .hero-text{padding-bottom:0;}
-    #vn-phyto-page .hero-image{min-height:260px;max-height:340px;order:-1;}
-    #vn-phyto-page .hero-image img{max-height:340px;}
+    #vn-phyto-page .hero{padding:24px 0 96px;background-position:70% bottom;}
+    #vn-phyto-page .hero::before{background:linear-gradient(180deg,rgba(246,242,232,0) 0%,rgba(246,242,232,.55) 40%,rgba(246,242,232,.55) 80%,rgba(246,242,232,0) 100%);}
+    #vn-phyto-page .hero-grid{grid-template-columns:1fr;gap:8px;}
+    #vn-phyto-page .hero-image{order:-1;}
+    #vn-phyto-page .hero-image img{width:130%;max-width:680px;margin:-8% auto -6%;}
     #vn-phyto-page .hero-stats{gap:24px;}
     #vn-phyto-page .heritage-grid{grid-template-columns:1fr;gap:32px;}
     #vn-phyto-page .why-grid{grid-template-columns:repeat(2,1fr);}
@@ -916,8 +910,7 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     #vn-phyto-page .field-row{grid-template-columns:1fr;}
     #vn-phyto-page .modal-info,#vn-phyto-page .modal-form{padding:30px 22px;}
     #vn-phyto-page .hero-stats{gap:20px 28px;}
-    #vn-phyto-page .hero-image{min-height:220px;max-height:280px;}
-    #vn-phyto-page .hero-image img{max-height:280px;}
+    #vn-phyto-page .hero{padding:16px 0 88px;}
     #vn-phyto-page .meta-row{flex-direction:column;gap:4px;}
     #vn-phyto-page .meta-label{flex:none;}
     #vn-phyto-page .modal-img img{max-height:260px;}
@@ -952,6 +945,113 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     #vn-phyto-page .overlay .modal{transition:opacity .2s ease;transform:none;}
     #vn-phyto-page .overlay.flipped .modal{transform:none;}
   }
+
+  /* ---------- product detail: fit the whole panel in the viewport ----------
+     The panel is sized to the screen height and every block inside scales
+     with it, so the full spec is visible without scrolling. The image column
+     takes half the panel so the product shot is as large as possible. */
+  #vn-phyto-page #product-overlay{padding:16px;}
+  #vn-phyto-page #product-modal{
+    max-width:1360px;height:calc(100vh - 32px);height:calc(100dvh - 32px);max-height:960px;
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  #vn-phyto-page #product-modal .modal-close{top:12px;right:12px;width:32px;height:32px;font-size:16px;}
+  #vn-phyto-page #product-modal .modal-product{flex:1;min-height:0;grid-template-columns:1fr 1fr;}
+  #vn-phyto-page #product-modal .modal-img{
+    min-height:0;min-width:0;padding:clamp(10px,1.6vh,16px);gap:clamp(8px,1.2vh,12px);
+    display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  }
+  #vn-phyto-page #product-modal .modal-img > img,
+  #vn-phyto-page #product-modal .modal-main img{
+    width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;
+    flex:1;min-height:0;display:block;
+  }
+  #vn-phyto-page #product-modal .modal-main{flex:1;min-height:0;}
+  #vn-phyto-page #product-modal .modal-img.has-gallery .modal-main img{border-radius:0;}
+  #vn-phyto-page #product-modal .modal-thumbs{
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    gap:6px;flex:none;height:clamp(44px,7.5vh,72px);
+  }
+  #vn-phyto-page #product-modal .modal-thumbs button{aspect-ratio:auto;height:100%;}
+  #vn-phyto-page #product-modal .modal-info{
+    min-height:0;overflow-y:auto;display:flex;flex-direction:column;
+    padding:clamp(18px,3.2vh,34px) clamp(20px,2.4vw,34px);
+  }
+  #vn-phyto-page #product-modal .modal-info .eyebrow{margin-bottom:clamp(4px,.8vh,8px);}
+  #vn-phyto-page #product-modal .modal-info h3{font-size:clamp(18px,2.4vh,21px);margin:0 40px clamp(6px,1.1vh,12px) 0;}
+  #vn-phyto-page #product-modal .modal-info .p-specs{margin:0 0 clamp(8px,1.4vh,16px);}
+  #vn-phyto-page #product-modal .modal-info p.desc{
+    font-size:clamp(12.5px,1.75vh,15px);line-height:1.5;margin-bottom:clamp(8px,1.6vh,18px);
+  }
+  #vn-phyto-page #product-modal .modal-meta{margin-bottom:clamp(8px,1.6vh,18px);}
+  #vn-phyto-page #product-modal .meta-row{padding:clamp(5px,1vh,10px) 0;}
+  #vn-phyto-page #product-modal .meta-label{flex-basis:118px;}
+  #vn-phyto-page #product-modal .meta-value{font-size:clamp(12.5px,1.65vh,14px);line-height:1.4;}
+  #vn-phyto-page #product-modal .modal-benefits-label{margin-bottom:clamp(4px,.8vh,8px);}
+  #vn-phyto-page #product-modal .modal-benefits{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-bottom:clamp(8px,1.6vh,18px);}
+  #vn-phyto-page #product-modal .modal-benefits li{
+    font-size:clamp(12.5px,1.65vh,14px);margin-bottom:clamp(3px,.7vh,7px);
+  }
+  #vn-phyto-page #product-modal .modal-note{
+    margin-top:0;margin-bottom:clamp(10px,1.8vh,18px);padding:clamp(7px,1.2vh,12px) 14px;
+    font-size:clamp(12px,1.55vh,13.5px);line-height:1.45;
+  }
+  #vn-phyto-page #product-modal .modal-actions .btn{padding-top:clamp(10px,1.6vh,14px);padding-bottom:clamp(10px,1.6vh,14px);}
+
+  /* Narrower or shorter laptop screens: give the text a little more width. */
+  @media (min-width:901px) and (max-width:1199px), (min-width:901px) and (max-height:780px){
+    #vn-phyto-page #product-modal .modal-product{grid-template-columns:0.88fr 1.12fr;}
+  }
+  @media (min-width:901px) and (max-width:1100px){
+    #vn-phyto-page #product-modal .modal-product{grid-template-columns:0.76fr 1.24fr;}
+  }
+  /* Tablets keep the side-by-side layout. */
+  @media (max-width:900px) and (min-width:601px){
+    #vn-phyto-page #product-modal{max-height:none;}
+    #vn-phyto-page #product-modal .modal-product{grid-template-columns:0.85fr 1.15fr;}
+    #vn-phyto-page #product-modal .modal-info{padding:22px 20px;}
+    #vn-phyto-page #product-modal .modal-info p.desc{font-size:13px;}
+    #vn-phyto-page #product-modal .meta-label{flex-basis:96px;}
+    #vn-phyto-page #product-modal .meta-value,#vn-phyto-page #product-modal .modal-benefits li{font-size:12.5px;}
+    #vn-phyto-page #product-modal .modal-note{font-size:12px;}
+    #vn-phyto-page #product-modal .modal-thumbs{
+      grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;
+      height:auto;grid-auto-rows:clamp(40px,5vh,60px);
+    }
+  }
+  /* Phones: image on top, details below. */
+  @media (max-width:600px){
+    #vn-phyto-page #product-overlay{padding:8px;}
+    #vn-phyto-page #product-modal{height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:none;}
+    #vn-phyto-page #product-modal .modal-product{grid-template-columns:1fr;grid-template-rows:minmax(16%,1fr) minmax(0,auto);}
+    #vn-phyto-page #product-modal .modal-img{padding:8px;}
+    #vn-phyto-page #product-modal .modal-thumbs{display:none;}
+    #vn-phyto-page #product-modal .g-nav{width:30px;height:30px;font-size:18px;}
+    #vn-phyto-page #product-modal .modal-info{padding:12px 16px 14px;}
+    #vn-phyto-page #product-modal .modal-info h3{font-size:17px;}
+    /* the spec chips repeat the detail rows below */
+    #vn-phyto-page #product-modal .modal-info .p-specs{display:none;}
+    #vn-phyto-page #product-modal .modal-info p.desc{font-size:11.5px;line-height:1.42;margin-bottom:8px;}
+    #vn-phyto-page #product-modal .meta-row{flex-direction:row;gap:10px;padding:4px 0;}
+    #vn-phyto-page #product-modal .meta-label{flex:0 0 84px;font-size:9.5px;}
+    #vn-phyto-page #product-modal .meta-value{font-size:12px;}
+    #vn-phyto-page #product-modal .modal-benefits{column-gap:12px;}
+    #vn-phyto-page #product-modal .modal-benefits li{font-size:12px;margin-bottom:2px;padding-left:18px;}
+    #vn-phyto-page #product-modal .modal-note{font-size:11.5px;padding:7px 10px;margin-bottom:8px;}
+  }
+  /* Short phones (iPhone SE and similar) */
+  @media (max-width:600px) and (max-height:740px){
+    #vn-phyto-page #product-modal .modal-product{grid-template-rows:minmax(13%,1fr) minmax(0,auto);}
+    #vn-phyto-page #product-modal .modal-info p.desc{font-size:11px;line-height:1.38;}
+    #vn-phyto-page #product-modal .modal-info{padding:12px 14px;}
+    #vn-phyto-page #product-modal .modal-info .eyebrow{display:none;}
+    #vn-phyto-page #product-modal .modal-info h3{font-size:16px;margin-bottom:6px;}
+    #vn-phyto-page #product-modal .meta-row{padding:3px 0;}
+    #vn-phyto-page #product-modal .meta-value,#vn-phyto-page #product-modal .modal-benefits li{font-size:11.5px;}
+    #vn-phyto-page #product-modal .modal-note{font-size:11px;line-height:1.35;}
+    #vn-phyto-page #product-modal .modal-actions .btn{padding-top:9px;padding-bottom:9px;}
+  }
+  /* end product-fit */
 </style>
 
 <!-- ================= HERO ================= -->
@@ -966,8 +1066,8 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
       <div class="hero-crumb"><a href="index.html">Home</a> / Phytosome range</div>
     </div>
     <div class="hero-image">
-      <img decoding="async" src="assets/products/hero-phytosome-technology.jpg" alt="Phytosome technology — botanical actives complexed with phospholipids"
-        loading="eager" fetchpriority="high" width="960" height="720">
+      <img decoding="async" src="assets/products/hero-phytosome-visual.webp" alt="Phytosome — botanical actives enclosed in a phospholipid bilayer"
+        loading="eager" fetchpriority="high" width="1176" height="712">
     </div>
   </div>
 </section>
@@ -1166,11 +1266,19 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
   var buyOverlay = document.getElementById('buy-overlay');
   var activeProductId = null;
 
+  // Popup uses tightly-cropped copies of the wide-margin product shots so the
+  // product fills the image panel. Cards and the homepage keep the originals.
+  var POPUP_CROPPED = ['Tablets','Metabolic-Wellness','Respiratory-Health','Sleep-Stress-Relief',
+    'Performance-Energy','Softgels','Sachets-Stick-Packs','Womens-Health'];
+  function popupImg(src){
+    var m = /^assets\/wp\/uploads\/2026\/07\/([\w-]+)\.webp$/.exec(src);
+    return (m && POPUP_CROPPED.indexOf(m[1]) !== -1) ? 'assets/products/popup/' + m[1] + '.webp' : src;
+  }
   function openProductModal(id){
     var p = products.find(function(x){return x.id === id;});
     if(!p) return;
     activeProductId = id;
-    document.getElementById('modal-img').src = p.img;
+    document.getElementById('modal-img').src = popupImg(p.img);
     document.getElementById('modal-img').alt = p.name;
     document.getElementById('modal-title').textContent = p.name;
     document.getElementById('modal-desc').textContent = p.desc;

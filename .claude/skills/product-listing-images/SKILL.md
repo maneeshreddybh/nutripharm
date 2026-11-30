@@ -18,7 +18,7 @@ and push there; merge to `main` only when the user says so (fast-forward:
 | `product-images/<folder>/final/` | Rendered 2000×2000 PNGs. `01-hero-main-white.png` is the plain marketplace main image; the rest form the gallery. |
 | `product-images/oral-spray-packs/` | Spray pack designer: `build_packs.py` (SKU list: name, icon, gradient colours), `render_packs.js`, `export_packs.py`, `source-cutout.png` (the real D3+K2 photo, background removed). |
 | `product-images/effervescent-packs/`, `tincture-packs/` | Photo cut-outs made from the page's existing product photos (`clean_cutouts.py` tidies BiRefNet output). |
-| `assets/products/gallery/<gallery-id>/NN.webp` | Website gallery images (1200px). |
+| `assets/products/gallery/<gallery-id>/NN.webp` | Website gallery images (1600px). |
 | Category pages `*.html` | Each has one line `var products = [...];` (JSON) and a popup `#modal-img`. Popup gallery = product's `"gallery": [...]` list. |
 | `index.html` | Home page cards (`.vso-pcard-media`) – update names/images there too when a product is renamed. |
 | `scripts/` (next to this file) | `read_docx.py`, `page_gallery.py`, `export_web.py`, `check_page.js` – see below. |
