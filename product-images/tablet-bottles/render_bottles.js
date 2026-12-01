@@ -112,6 +112,9 @@ function page(s) {
   for (const s of list) {
     await p.setContent(page(s));
     await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+    await p.evaluate(() => { const n = document.querySelector('.nm'); let f = parseFloat(getComputedStyle(n).fontSize);
+      n.style.whiteSpace = 'nowrap'; n.style.display = 'inline-block';
+      while (n.scrollWidth > 580 && f > 60) { f -= 2; n.style.fontSize = f + 'px'; } n.style.display = 'block'; });
     const dir = path.join(DIR, '..', s.folder, 'assets');
     fs.mkdirSync(dir, { recursive: true });
     await (await p.$('#b')).screenshot({ path: path.join(dir, 'product.png'), omitBackground: true });

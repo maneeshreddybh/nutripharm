@@ -88,9 +88,14 @@ def enable(page):
 '''.replace('SC', sc)
     anchor = f'  {sc} .modal-info{{padding:40px 36px;}}\n'
     s = rep(s, anchor, css + anchor, '.modal-info CSS rule')
-    s = rep(s, """    document.getElementById('modal-img').src = p.img;
-    document.getElementById('modal-img').alt = p.name;
-""", "    setGallery(p);\n", 'modal-img assignment in openProductModal')
+    # pages either set p.img directly or pass it through popupImg() (cropped popup images)
+    for src in ('p.img', 'popupImg(p.img)'):
+        a = f"    document.getElementById('modal-img').src = {src};\n    document.getElementById('modal-img').alt = p.name;\n"
+        if s.count(a) == 1:
+            s = s.replace(a, "    setGallery(p);\n")
+            break
+    else:
+        sys.exit('cannot add gallery: expected exactly one modal-img assignment in openProductModal')
     s = rep(s, "  function openProductModal(id){", """  // ---- product image gallery ----
   var galleryImgs = [], galleryIdx = 0, galleryName = '';
   function showGalleryImg(i){
@@ -109,7 +114,7 @@ def enable(page):
     var wrap = document.getElementById('modal-gallery');
     var thumbs = document.getElementById('modal-thumbs');
     galleryName = p.name;
-    galleryImgs = (p.gallery && p.gallery.length) ? p.gallery.slice() : [p.img];
+    galleryImgs = (p.gallery && p.gallery.length) ? p.gallery.slice() : [typeof popupImg === 'function' ? popupImg(p.img) : p.img];
     wrap.classList.toggle('has-gallery', galleryImgs.length > 1);
     thumbs.innerHTML = galleryImgs.length > 1 ? galleryImgs.map(function(src, i){
       return '<button type="button" role="listitem" data-i="'+i+'" aria-label="Show image '+(i+1)+'">'+
