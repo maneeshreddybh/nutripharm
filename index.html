@@ -565,7 +565,7 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     /* ================= HERO ================= */
     /* Hero: full-width banner (soft leaves + six-step product cycle on the right),
        text on the left. The banner is 2000x928 (ratio 2.155); its top, bottom and
-       left edges fade into #eff2ef, the hero's background colour, so it can sit
+       left edges fade into #f6f2ea, the hero's background colour, so it can sit
        smaller than the hero without a visible edge.
        The product cycle starts 56% across the banner. The banner is sized so the
        cycle starts 40px right of the text column (--vhs-text-right) and is no
@@ -574,7 +574,7 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     .vhs-hero {
         --vhs-text-right: calc(max(40px, (100vw - 1180px) / 2) + min(560px, 44vw));
         position: relative;
-        background: #eff2ef url(assets/home-hero-banner.webp) right center no-repeat;
+        background: #f6f2ea url(assets/home-hero-banner.webp) right center no-repeat;
         background-size: auto min(100%, calc((100vw - var(--vhs-text-right) - 40px) * 1.0545));
         overflow: hidden;
         padding: 64px 40px 72px;
@@ -648,7 +648,7 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
             --vhs-strip: max(300px, 47vw);
             background:
                 url(assets/home-hero-banner.webp) right top / auto var(--vhs-strip) no-repeat,
-                linear-gradient(180deg, #eef1ed 0, #f6f8f5 100%);
+                linear-gradient(180deg, #f6f2ea 0, #f9f6f0 100%);
             padding: calc(var(--vhs-strip) + 24px) 20px 44px;
         }
         .vhs-hero::before { display: none; }
