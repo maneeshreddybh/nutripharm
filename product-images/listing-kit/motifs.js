@@ -98,6 +98,7 @@ window.MOTIFS = function (pid, C) {
     'cordy-amrit': { items: ['mushroom', 'leaf', 'bolt', 'drop', 'mushroom', 'leaf', 'bolt'], wash: (d) => W.waves(d ? '#fff' : deep, .1) },
     'lions-mane': { items: ['mushroom', 'neuron', 'leaf', 'drop', 'mushroom', 'sparkle', 'leaf'], wash: (d) => W.network(d ? '#fff' : deep, .08) },
     'reishi': { items: ['mushroom', 'leaf', 'moon', 'drop', 'mushroom', 'leaf', 'sparkle'], wash: (d) => W.waves(d ? '#fff' : deep, .1) },
+    ovalush: { items: ['flower', 'heart', 'sparkle', 'leaf', 'flower', 'moon', 'sparkle'], wash: (d) => W.waves(d ? '#fff' : bright, .12) },
     'vitamin-b12': { items: ['bolt', 'neuron', 'sparkle', 'bolt', 'neuron', 'sparkle', 'bolt'], wash: (d) => W.network(d ? '#fff' : deep, .1) }
   };
   const P = PLAN[pid]; if (!P) return null;

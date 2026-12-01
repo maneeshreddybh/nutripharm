@@ -581,5 +581,37 @@ window.PRODUCTS = {
         items: [['relax', 'Individuals looking to support relaxation and daily wellness'], ['heart', 'People seeking support for stress balance'],
                 ['shield', 'Adults interested in immune wellness support'], ['mushroom', 'Health-conscious individuals exploring functional mushrooms']] } },
     closings: { tagline: { eyebrow: 'Reishi tincture', headline: 'Find your balance.<br>Embrace calm.<br><em>Restore your wellness.</em>', size: 50, w: 330, top: 340 } }
+  },
+
+  // ---------- Tablet bottles (women's wellness, men's wellness, chronic disease management) ----------
+  ovalush: {
+    folder: 'ovalush-tablets', galleryId: 'ovalush', name: 'Ovalush', short: 'Ovalush',
+    colours: { a: '#a3245e', b: '#ec7aa7' }, particles: ['♀'], cutout: 'product.png', productHeight: .52, anchorBottom: true, heroHeight: 720,
+    pages: [['s1', 's1', '01-hero-main-white'], ['s1b', 's1b', '01b-hero', 's1b'], ['s2', 's2', '02-benefits', 's2'], ['s3', 's3', '03-features', 's3'],
+      ['s4', 's4', '04-formula', 's4'], ['s5', 's5', '05-how-it-works', 's5'], ['s6', 's6', '06-comparison', 's6'],
+      ['p7', 'list', '07-who-should-use', 'list0', 'who'], ['p8', 'closing', '08-available-as-tablets', 'closing0', 'available']],
+    s2: { eyebrow: 'Fertility · Preconception', headline: 'Nurturing<br><em>hope</em>',
+      items: [['moon', 'Regular cycles', 'Promotes regular ovulatory cycles'],
+              ['flower', 'Hormonal balance', 'Supports healthy hormonal balance'],
+              ['heart', 'Reproductive wellness', 'Supports reproductive wellness']] },
+    s3: { eyebrow: 'Why Ovalush', headline: 'Formulated to fit <em>your brand</em>',
+      wide: ['flower', 'Fertility-Focused Nutrients', 'Designed to support female reproductive health and preconception nutrition.'],
+      cards: [['heart', 'Hormonal Balance Support', 'Formulated to support healthy hormonal balance and reproductive wellness.'],
+              ['cells', 'Ovulatory & Reproductive Health', 'Supports healthy ovulatory function and nutritional needs before conception.'],
+              ['shield', 'FSSAI | ISO | GMP', 'Manufactured in quality-controlled facilities.'],
+              ['sliders', 'Customizable Formulation & Dosage', 'Tailored formulations to meet brand requirements.']] },
+    s4: { headline: 'Nurturing hope,<br>empowering<br>motherhood.', headlineSize: 46,
+          chips: ['Ashwagandha', 'Shivlingi', 'Putrajivak', 'Folate', 'Vitamin D'], badge: '60 tablets &nbsp;|&nbsp; One-month dose' },
+    s5: { eyebrow: 'Everyday support', headline: 'Preconception made <em>simple</em>',
+      points: [['leaf', 'Herbal & Nutritional Combination', 'Combines Ashwagandha, Shivlingi, Putrajivak, Folate and Vitamin D.'],
+               ['flower', 'Preconception Nutritional Support', 'Designed to support women’s nutritional needs before conception.'],
+               ['heart', 'Reproductive Wellness Support', 'Formulated to support female reproductive health and overall wellness.']] },
+    s6: { eyebrow: 'Ovalush vs conventional', heading: 'Why choose <em>Ovalush?</em>', vsTitle: 'Other Conventional Supplements', title: 'Ovalush Tablets',
+      pros: ['Combines herbal ingredients and essential nutrients', 'Contains Ashwagandha, Shivlingi and Putrajivak', 'Enriched with Folate and Vitamin D', 'Supports reproductive and preconception wellness'],
+      cons: ['May contain only individual nutrients', 'Often require multiple products for combined support', 'May not combine herbal and nutritional ingredients'] },
+    lists: { who: { eyebrow: 'Who should use it?', headline: 'Made for <em>her journey</em>',
+      items: [['moon', 'Women with irregular cycles'], ['flower', 'Women with PCOS'], ['heart', 'Women trying to conceive naturally'],
+              ['shield', 'As an adjunct to IUI, IVF or fertility programmes'], ['user', 'Women after oral contraceptive use']] } },
+    closings: { available: { eyebrow: 'Ovalush tablets', headline: 'Available in <em>tablet form</em>', size: 56, chip: '60 tablets · One-month dose', w: 400, top: 330 } }
   }
 };
