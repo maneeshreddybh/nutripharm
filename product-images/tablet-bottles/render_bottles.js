@@ -97,7 +97,7 @@ function page(s) {
       <div class="sb">${s.sub}</div>
       <div class="ln"></div>
       <div class="ing">${s.ingr}</div>
-      <div class="ft">${s.count} Tablets <i></i> <span>Dietary Supplement</span></div>
+      <div class="ft">${s.count} ${s.unit || 'Tablets'} <i></i> <span>Dietary Supplement</span></div>
     </div>
   </div>
   <div id="shade"></div><div id="edge" style="top:${LY0}px"></div><div id="edge" style="top:${LY1 - 2}px"></div>
