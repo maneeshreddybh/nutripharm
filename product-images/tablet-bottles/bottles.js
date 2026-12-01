@@ -36,7 +36,7 @@ module.exports = [
   { id: 'lipoblitz', folder: 'lipoblitz-tablets', name: 'Lipoblitz', sub: 'Weight Management', icon: 'target', a: '#c43f1a', b: '#f8a23a',
     ingr: 'Caffeine · Coleus Forskohlii · Chromium · Garcinia · Cumin', count: 60 },
   { id: 'dozein', folder: 'dozein-tablets', name: 'Dozein', sub: 'Restful Sleep', icon: 'moon', a: '#2a286b', b: '#7a6be0',
-    ingr: 'Valerian · Ashwagandha · Chamomile · Melatonin · Magnesium', count: 60 },
+    ingr: 'Valerian · Chamomile · Passion Flower · Ashwagandha · Melatonin', count: 30 },
   { id: 'v-sinura', folder: 'v-sinura-tablets', name: 'V-Sinura', sub: 'Sinus & Nasal Comfort', icon: 'wave', a: '#0b7690', b: '#6fd5e5',
     ingr: 'NAC · Reishi · Cordyceps · Stinging Nettle · Angelica', count: 60 },
   { id: 'fix-flexx', folder: 'fix-flexx-tablets', name: 'Fix & Flexx', sub: 'Joint Comfort & Mobility', icon: 'run', a: '#a85a17', b: '#f2b84b',

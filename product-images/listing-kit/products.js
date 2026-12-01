@@ -1016,8 +1016,9 @@ window.PRODUCTS = {
               ['bed', 'Sleep Quality', 'Supports healthy sleep routines.'],
               ['shield', 'Quality Manufacturing', 'Manufactured under quality-controlled standards for consistent product quality.']] },
     // NOTE: document says "Alerian root" – written as Valerian root (confirmed by the client).
+    // NOTE: ingredients and pack size follow the printed label (30 tablets, no magnesium; 2 tablets daily, so no "one-month" claim).
     s4: { headline: 'Relax your mind.<br>Sleep peacefully.<br>Wake refreshed.', headlineSize: 44,
-          chips: ['Valerian root', 'Ashwagandha', 'Chamomile', 'Melatonin', 'Magnesium'], badge: '60 tablets &nbsp;|&nbsp; One-month dose' },
+          chips: ['Valerian root', 'Chamomile', 'Passion flower', 'Ashwagandha', 'Melatonin'], badge: '30 tablets' },
     s5: { eyebrow: 'Every night', headline: 'Sleep made <em>simple</em>',
       points: [['relax', 'Sleep & Relaxation Support', 'Designed to promote relaxation and restful sleep.'],
                ['moon', 'Nighttime Wellness', 'Formulated to support nighttime wellness routines.'],
@@ -1028,7 +1029,7 @@ window.PRODUCTS = {
     lists: { who: { eyebrow: 'Who should use it?', headline: 'Made for <em>better nights</em>',
       items: [['moon', 'Individuals experiencing occasional sleep difficulties'], ['bed', 'Adults looking to improve sleep quality'],
               ['relax', 'People seeking relaxation and nighttime support'], ['clock', 'Individuals aiming to maintain a healthy sleep routine']] } },
-    closings: { available: { eyebrow: 'Dozein tablets', headline: 'Available in <em>tablet form</em>', size: 56, chip: '60 tablets · One-month dose', w: 400, top: 330 } }
+    closings: { available: { eyebrow: 'Dozein tablets', headline: 'Available in <em>tablet form</em>', size: 56, chip: '30 tablets', w: 400, top: 330 } }
   },
 
   'v-sinura': {
