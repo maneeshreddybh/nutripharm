@@ -17,6 +17,7 @@ and push there; merge to `main` only when the user says so (fast-forward:
 | `product-images/<folder>/assets/` | Product image(s) the slides use: `product.png` (photo cut-out, any category) or spray `bottle-*.png`, `box.png`, `pack-hero.png`. |
 | `product-images/<folder>/final/` | Rendered 2000×2000 PNGs. `01-hero-main-white.png` is the plain marketplace main image; the rest form the gallery. |
 | `product-images/oral-spray-packs/` | Spray pack designer: `build_packs.py` (SKU list: name, icon, gradient colours), `render_packs.js`, `export_packs.py`, `source-cutout.png` (the real D3+K2 photo, background removed). |
+| `product-images/tablet-bottles/` | Tablet bottle designer (women's, men's, chronic disease pages): `bottles.js` (SKU list: name, sub-line, icon, label gradient, ingredients, count), `render_bottles.js [id…]` writes `<folder>/assets/product.png`. Tablet products use `pages: TAB_PAGES` in `products.js` with `productHeight: .52, anchorBottom: true, heroHeight: 720`. |
 | `product-images/effervescent-packs/`, `tincture-packs/` | Photo cut-outs made from the page's existing product photos (`clean_cutouts.py` tidies BiRefNet output). |
 | `assets/products/gallery/<gallery-id>/NN.webp` | Website gallery images (1600px). |
 | Category pages `*.html` | Each has one line `var products = [...];` (JSON) and a popup `#modal-img`. Popup gallery = product's `"gallery": [...]` list. |
@@ -52,6 +53,8 @@ and push there; merge to `main` only when the user says so (fast-forward:
      `l1`/`l2`, icon from `render_packs.js` ICONS, two-colour `grad`), run
      `python3 build_packs.py source-cutout.png && node render_packs.js && python3 export_packs.py`
      in that folder, then add the id/folder to `FOLDER` in `listing-kit/make_assets.py` and run it.
+   - *New tablet product (white bottle)* → add it to `tablet-bottles/bottles.js` and run
+     `node render_bottles.js <id>` in that folder; long names shrink to fit the label automatically.
    - *User supplies a new photo* → same cut-out route as the first bullet. **Always check the logo on the
      label**: AI-made product shots often print a wrong "ViVID" (dotted i). Swap it for the real logo
      (`assets/wp/uploads/2026/08/ChatGPT-Image-Aug-6-2026-08_48_23-AM.webp`, green leaf-V) with

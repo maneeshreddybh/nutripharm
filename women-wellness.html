@@ -833,6 +833,24 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     object-fit:contain;
   }
 
+  /* ---------- product popup gallery (products with a "gallery" list) ---------- */
+  #vn-women-page .modal-img{flex-direction:column;gap:14px;}
+  #vn-women-page .modal-main{position:relative;width:100%;display:flex;align-items:center;justify-content:center;}
+  #vn-women-page .g-nav{display:none;position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;
+    align-items:center;justify-content:center;padding:0 0 3px;}
+  #vn-women-page .g-nav:hover{background:var(--ink);color:#fff;}
+  #vn-women-page .g-prev{left:0;}
+  #vn-women-page .g-next{right:0;}
+  #vn-women-page .modal-img.has-gallery .g-nav{display:flex;}
+  #vn-women-page .modal-img.has-gallery .modal-main img{border-radius:6px;}
+  #vn-women-page .modal-thumbs{display:none;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;}
+  #vn-women-page .modal-img.has-gallery .modal-thumbs{display:grid;}
+  #vn-women-page .modal-thumbs button{padding:0;border:2px solid transparent;border-radius:6px;background:#fff;cursor:pointer;
+    overflow:hidden;aspect-ratio:1;opacity:.75;transition:opacity .2s,border-color .2s;}
+  #vn-women-page .modal-thumbs button:hover{opacity:1;}
+  #vn-women-page .modal-thumbs button.active{border-color:var(--ink);opacity:1;}
+  #vn-women-page .modal-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
   #vn-women-page .modal-info{padding:40px 36px;}
   #vn-women-page .modal-info .eyebrow{display:block;margin-bottom:10px;}
   #vn-women-page .modal-info h3{font-size:21px;margin-bottom:14px;line-height:1.2;}
@@ -1133,7 +1151,14 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
   <div class="modal" id="product-modal">
     <button class="modal-close" id="product-modal-close" aria-label="Close">×</button>
     <div class="modal-product">
-      <div class="modal-img"><img decoding="async" id="modal-img" src="" alt=""></div>
+      <div class="modal-img" id="modal-gallery">
+        <div class="modal-main">
+          <button type="button" class="g-nav g-prev" id="g-prev" aria-label="Previous image">&#8249;</button>
+          <img decoding="async" id="modal-img" src="" alt="">
+          <button type="button" class="g-nav g-next" id="g-next" aria-label="Next image">&#8250;</button>
+        </div>
+        <div class="modal-thumbs" id="modal-thumbs" role="list"></div>
+      </div>
       <div class="modal-info">
         <span class="eyebrow" id="modal-eyebrow">Product detail</span>
         <h3 id="modal-title"></h3>
@@ -1215,7 +1240,7 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
 
 <script>
 (function(){
-  var products = [{"id": "fertility", "name": "Women’s Fertility & Preconception Wellness (Ovalush)", "img": "assets/wp/uploads/2026/07/Womens-Health.webp", "specs": ["60 tablets", "1200 mg per tablet", "Botanicals + zinc + Vitamin C"], "cardDesc": "Reproductive health, nutritional adequacy and preconception wellness.", "desc": "A comprehensive nutraceutical and micronutrient formulation designed to support female reproductive health, nutritional adequacy and preconception wellness. Our product brings together a selection of traditional standardized botanical extract blends complemented by essential micronutrients to address the problems related to fertility and preconception, in addition to providing nutritional support.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1200 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"]], "ingredients": ["Putranjiva roxburghii — 300 mg", "Cyperus rotundus extract — 250 mg", "Chamomile (Matricaria chamomilla) extract — 200 mg", "Leptadenia reticulata — 150 mg", "Ashwagandha (Withania somnifera) extract — 100 mg", "Eclipta prostrata — 100 mg", "Vitamin C (L-ascorbic acid) — 32 mg", "Zinc sulphate — 6.6 mg"]}, {"id": "leukorrhea", "name": "Leukorrhea Management (Pristine-V)", "img": "assets/wp/uploads/2026/07/Womens-Health.webp", "specs": ["60 tablets", "1000 mg per tablet", "Six-herb polyherbal blend"], "cardDesc": "Healthy vaginal flora, mucosal integrity and balanced secretions.", "desc": "A science-led polyherbal formulation designed to support healthy vaginal flora, mucosal integrity and balanced vaginal secretions associated with leukorrhea. The synergistic blend of Lodhra (Symplocos racemosa), Asparagus densiflorus, Amla, Cyperus, Smilax and cinnamon provides a multi-targeted approach to vaginal balance, antioxidant protection and feminine wellness. A suitable platform for standardized and customized women's intimate-health nutraceutical products.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1000 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"], ["Extract ratio", "Concentrated 10:1 extracts"]], "ingredients": ["Symplocos racemosa (Lodhra) — 300 mg", "Asparagus densiflorus extract — 200 mg", "Phyllanthus emblica (Amla) extract — 150 mg", "Cyperus rotundus extract — 150 mg", "Cinnamomum verum (cinnamon) — 100 mg", "Smilax glabra — 60 mg"]}, {"id": "pcos", "name": "PCOS / PCOD Management (Ovabliss)", "img": "assets/wp/uploads/2026/07/Womens-Health.webp", "specs": ["60 tablets", "1200 mg per tablet", "Ten-herb polyherbal blend"], "cardDesc": "Hormonal balance, cycle regularity, antioxidant protection and metabolic wellness.", "desc": "A comprehensive polyherbal nutraceutical formulation for women's hormonal and metabolic wellness, designed around traditional botanicals and standardized extracts. Terminalia chebula, Terminalia bellerica, Cyperus, Saraca asoca (Ashoka), Rubia cordifolia (Manjistha), Tulsi, Asparagus, Rheum, Curcuma longa and marjoram provide a multi-dimensional approach to women's wellness. The ingredients are synergistically formulated to support hormonal balance, menstrual cycle regularity, healthy inflammatory response, antioxidant protection and metabolic wellness — all key areas associated with overall PCOD/PCOS wellness.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1200 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"]], "ingredients": ["Terminalia chebula extract — 200 mg", "Terminalia bellerica extract — 200 mg", "Cyperus rotundus extract — 200 mg", "Rheum officinale leaf — 100 mg", "Asparagus densiflorus extract — 100 mg", "Ocimum tenuiflorum (Tulsi) extract — 100 mg", "Saraca asoca (Ashoka) — 100 mg", "Rubia cordifolia (Manjistha) — 100 mg", "Curcuma longa extract — 50 mg", "Origanum majorana (marjoram) leaf — 5 drops"]}, {"id": "skincare", "name": "Skincare From Within (Luminova)", "img": "assets/wp/uploads/2026/07/Womens-Health.webp", "specs": ["30 tablets", "One-month dose", "Glutathione + HA + astaxanthin"], "cardDesc": "Skin wellness and antioxidant support for hydrated, radiant skin from within.", "desc": "A comprehensive skin wellness and antioxidant formulation combining glutathione, Vitamin C, astaxanthin, hyaluronic acid, amino acids and botanical antioxidants to support healthy-looking, hydrated and radiant skin from within. Healthy skin requires more than topical care. The formulation combines complementary nutrients and antioxidants designed to support collagen-related functions, antioxidant defences, skin hydration and overall skin health for radiant, wrinkle-free skin.", "meta": [["Pack size", "30 tablets"], ["Dose", "One-month dose"]], "ingredients": ["Glutathione", "Vitamin C", "Astaxanthin", "Hyaluronic acid", "Niacinamide"]}];
+  var products = [{"id": "fertility", "name": "Women’s Fertility & Preconception Wellness (Ovalush)", "img": "assets/products/gallery/ovalush/01.webp", "specs": ["60 tablets", "1200 mg per tablet", "Botanicals + zinc + Vitamin C"], "cardDesc": "Reproductive health, nutritional adequacy and preconception wellness.", "desc": "A comprehensive nutraceutical and micronutrient formulation designed to support female reproductive health, nutritional adequacy and preconception wellness. Our product brings together a selection of traditional standardized botanical extract blends complemented by essential micronutrients to address the problems related to fertility and preconception, in addition to providing nutritional support.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1200 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"]], "ingredients": ["Putranjiva roxburghii — 300 mg", "Cyperus rotundus extract — 250 mg", "Chamomile (Matricaria chamomilla) extract — 200 mg", "Leptadenia reticulata — 150 mg", "Ashwagandha (Withania somnifera) extract — 100 mg", "Eclipta prostrata — 100 mg", "Vitamin C (L-ascorbic acid) — 32 mg", "Zinc sulphate — 6.6 mg"], "gallery": ["assets/products/gallery/ovalush/01.webp", "assets/products/gallery/ovalush/02.webp", "assets/products/gallery/ovalush/03.webp", "assets/products/gallery/ovalush/04.webp", "assets/products/gallery/ovalush/05.webp", "assets/products/gallery/ovalush/06.webp", "assets/products/gallery/ovalush/07.webp", "assets/products/gallery/ovalush/08.webp"]}, {"id": "leukorrhea", "name": "Leukorrhea Management (Pristine-V)", "img": "assets/products/gallery/pristine-v/01.webp", "specs": ["60 tablets", "1000 mg per tablet", "Six-herb polyherbal blend"], "cardDesc": "Healthy vaginal flora, mucosal integrity and balanced secretions.", "desc": "A science-led polyherbal formulation designed to support healthy vaginal flora, mucosal integrity and balanced vaginal secretions associated with leukorrhea. The synergistic blend of Lodhra (Symplocos racemosa), Asparagus densiflorus, Amla, Cyperus, Smilax and cinnamon provides a multi-targeted approach to vaginal balance, antioxidant protection and feminine wellness. A suitable platform for standardized and customized women's intimate-health nutraceutical products.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1000 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"], ["Extract ratio", "Concentrated 10:1 extracts"]], "ingredients": ["Symplocos racemosa (Lodhra) — 300 mg", "Asparagus densiflorus extract — 200 mg", "Phyllanthus emblica (Amla) extract — 150 mg", "Cyperus rotundus extract — 150 mg", "Cinnamomum verum (cinnamon) — 100 mg", "Smilax glabra — 60 mg"], "gallery": ["assets/products/gallery/pristine-v/01.webp", "assets/products/gallery/pristine-v/02.webp", "assets/products/gallery/pristine-v/03.webp", "assets/products/gallery/pristine-v/04.webp", "assets/products/gallery/pristine-v/05.webp", "assets/products/gallery/pristine-v/06.webp", "assets/products/gallery/pristine-v/07.webp", "assets/products/gallery/pristine-v/08.webp"]}, {"id": "pcos", "name": "PCOS / PCOD Management (Ovabliss)", "img": "assets/products/gallery/ovabliss/01.webp", "specs": ["60 tablets", "1200 mg per tablet", "Ten-herb polyherbal blend"], "cardDesc": "Hormonal balance, cycle regularity, antioxidant protection and metabolic wellness.", "desc": "A comprehensive polyherbal nutraceutical formulation for women's hormonal and metabolic wellness, designed around traditional botanicals and standardized extracts. Terminalia chebula, Terminalia bellerica, Cyperus, Saraca asoca (Ashoka), Rubia cordifolia (Manjistha), Tulsi, Asparagus, Rheum, Curcuma longa and marjoram provide a multi-dimensional approach to women's wellness. The ingredients are synergistically formulated to support hormonal balance, menstrual cycle regularity, healthy inflammatory response, antioxidant protection and metabolic wellness — all key areas associated with overall PCOD/PCOS wellness.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1200 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"]], "ingredients": ["Terminalia chebula extract — 200 mg", "Terminalia bellerica extract — 200 mg", "Cyperus rotundus extract — 200 mg", "Rheum officinale leaf — 100 mg", "Asparagus densiflorus extract — 100 mg", "Ocimum tenuiflorum (Tulsi) extract — 100 mg", "Saraca asoca (Ashoka) — 100 mg", "Rubia cordifolia (Manjistha) — 100 mg", "Curcuma longa extract — 50 mg", "Origanum majorana (marjoram) leaf — 5 drops"], "gallery": ["assets/products/gallery/ovabliss/01.webp", "assets/products/gallery/ovabliss/02.webp", "assets/products/gallery/ovabliss/03.webp", "assets/products/gallery/ovabliss/04.webp", "assets/products/gallery/ovabliss/05.webp", "assets/products/gallery/ovabliss/06.webp", "assets/products/gallery/ovabliss/07.webp", "assets/products/gallery/ovabliss/08.webp"]}, {"id": "skincare", "name": "Skincare From Within (Luminova)", "img": "assets/products/gallery/luminova/01.webp", "specs": ["30 tablets", "One-month dose", "Glutathione + HA + astaxanthin"], "cardDesc": "Skin wellness and antioxidant support for hydrated, radiant skin from within.", "desc": "A comprehensive skin wellness and antioxidant formulation combining glutathione, Vitamin C, astaxanthin, hyaluronic acid, amino acids and botanical antioxidants to support healthy-looking, hydrated and radiant skin from within. Healthy skin requires more than topical care. The formulation combines complementary nutrients and antioxidants designed to support collagen-related functions, antioxidant defences, skin hydration and overall skin health for radiant, wrinkle-free skin.", "meta": [["Pack size", "30 tablets"], ["Dose", "One-month dose"]], "ingredients": ["Glutathione", "Vitamin C", "Astaxanthin", "Hyaluronic acid", "Niacinamide"], "gallery": ["assets/products/gallery/luminova/01.webp", "assets/products/gallery/luminova/02.webp", "assets/products/gallery/luminova/03.webp", "assets/products/gallery/luminova/04.webp", "assets/products/gallery/luminova/05.webp", "assets/products/gallery/luminova/06.webp", "assets/products/gallery/luminova/07.webp", "assets/products/gallery/luminova/08.webp"]}];
   var faqs = [{"q": "What are the pack sizes?", "a": "Fertility, leukorrhea and PCOS are 60-tablet, one-month packs. The skin formulation is 30 tablets, also a one-month pack."}, {"q": "What does 10:1 mean on the leukorrhea formulation?", "a": "It is the extract concentration ratio — ten parts raw botanical to one part finished extract, giving a concentrated standardized extract rather than a raw powder."}, {"q": "Is the curcumin in the PCOS formulation the same as your phytosome range?", "a": "No. The PCOS formulation uses a Curcuma longa extract (50 mg per tablet) as one of ten botanicals, alongside Terminalia chebula, Terminalia bellerica, Cyperus, Saraca asoca, Rubia cordifolia, Tulsi, Asparagus, Rheum and marjoram."}, {"q": "Is the skin formulation taken orally?", "a": "Yes — it is an oral tablet. Healthy skin needs more than topical care, so the formulation works on collagen-related function, antioxidant defences and hydration from within."}, {"q": "Do the fertility formulations for men and women share ingredients?", "a": "They share the approach — standardized botanicals plus targeted micronutrients — and both use Putranjiva and Ashwagandha. The women's formulation adds Cyperus, Leptadenia, chamomile and Eclipta, with zinc and Vitamin C."}, {"q": "Can we change the ingredients or doses?", "a": "Yes. Customizable formulations, ingredient selection and dosage optimization are available for healthcare companies and private-label partners."}];
   var note = "Customizable formulations, ingredient selection and dosage optimization are available for healthcare companies and private-label partners.";
 
@@ -1281,12 +1306,49 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     var m = /^assets\/wp\/uploads\/2026\/07\/([\w-]+)\.webp$/.exec(src);
     return (m && POPUP_CROPPED.indexOf(m[1]) !== -1) ? 'assets/products/popup/' + m[1] + '.webp' : src;
   }
+  // ---- product image gallery ----
+  var galleryImgs = [], galleryIdx = 0, galleryName = '';
+  function showGalleryImg(i){
+    if(!galleryImgs.length) return;
+    galleryIdx = (i + galleryImgs.length) % galleryImgs.length;
+    var main = document.getElementById('modal-img');
+    main.src = galleryImgs[galleryIdx];
+    main.alt = galleryName + (galleryImgs.length > 1 ? ' – image ' + (galleryIdx + 1) + ' of ' + galleryImgs.length : '');
+    var thumbs = document.querySelectorAll('#modal-thumbs button');
+    for(var k = 0; k < thumbs.length; k++){
+      thumbs[k].classList.toggle('active', k === galleryIdx);
+      thumbs[k].setAttribute('aria-current', k === galleryIdx ? 'true' : 'false');
+    }
+  }
+  function setGallery(p){
+    var wrap = document.getElementById('modal-gallery');
+    var thumbs = document.getElementById('modal-thumbs');
+    galleryName = p.name;
+    galleryImgs = (p.gallery && p.gallery.length) ? p.gallery.slice() : [typeof popupImg === 'function' ? popupImg(p.img) : p.img];
+    wrap.classList.toggle('has-gallery', galleryImgs.length > 1);
+    thumbs.innerHTML = galleryImgs.length > 1 ? galleryImgs.map(function(src, i){
+      return '<button type="button" role="listitem" data-i="'+i+'" aria-label="Show image '+(i+1)+'">'+
+             '<img src="'+src+'" alt="" loading="lazy" decoding="async"></button>';
+    }).join('') : '';
+    showGalleryImg(0);
+  }
+  document.getElementById('modal-thumbs').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-i]');
+    if(b) showGalleryImg(parseInt(b.getAttribute('data-i'), 10));
+  });
+  document.getElementById('g-prev').addEventListener('click', function(){ showGalleryImg(galleryIdx - 1); });
+  document.getElementById('g-next').addEventListener('click', function(){ showGalleryImg(galleryIdx + 1); });
+  document.addEventListener('keydown', function(e){
+    if(!productOverlay.classList.contains('active') || galleryImgs.length < 2) return;
+    if(e.key === 'ArrowLeft') showGalleryImg(galleryIdx - 1);
+    if(e.key === 'ArrowRight') showGalleryImg(galleryIdx + 1);
+  });
+
   function openProductModal(id){
     var p = products.find(function(x){return x.id === id;});
     if(!p) return;
     activeProductId = id;
-    document.getElementById('modal-img').src = popupImg(p.img);
-    document.getElementById('modal-img').alt = p.name;
+    setGallery(p);
     document.getElementById('modal-title').textContent = p.name;
     document.getElementById('modal-desc').textContent = p.desc;
     document.getElementById('modal-specs').innerHTML =

@@ -833,6 +833,24 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     object-fit:contain;
   }
 
+  /* ---------- product popup gallery (products with a "gallery" list) ---------- */
+  #vn-mens-page .modal-img{flex-direction:column;gap:14px;}
+  #vn-mens-page .modal-main{position:relative;width:100%;display:flex;align-items:center;justify-content:center;}
+  #vn-mens-page .g-nav{display:none;position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;
+    align-items:center;justify-content:center;padding:0 0 3px;}
+  #vn-mens-page .g-nav:hover{background:var(--ink);color:#fff;}
+  #vn-mens-page .g-prev{left:0;}
+  #vn-mens-page .g-next{right:0;}
+  #vn-mens-page .modal-img.has-gallery .g-nav{display:flex;}
+  #vn-mens-page .modal-img.has-gallery .modal-main img{border-radius:6px;}
+  #vn-mens-page .modal-thumbs{display:none;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;}
+  #vn-mens-page .modal-img.has-gallery .modal-thumbs{display:grid;}
+  #vn-mens-page .modal-thumbs button{padding:0;border:2px solid transparent;border-radius:6px;background:#fff;cursor:pointer;
+    overflow:hidden;aspect-ratio:1;opacity:.75;transition:opacity .2s,border-color .2s;}
+  #vn-mens-page .modal-thumbs button:hover{opacity:1;}
+  #vn-mens-page .modal-thumbs button.active{border-color:var(--ink);opacity:1;}
+  #vn-mens-page .modal-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
   #vn-mens-page .modal-info{padding:40px 36px;}
   #vn-mens-page .modal-info .eyebrow{display:block;margin-bottom:10px;}
   #vn-mens-page .modal-info h3{font-size:21px;margin-bottom:14px;line-height:1.2;}
@@ -1133,7 +1151,14 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
   <div class="modal" id="product-modal">
     <button class="modal-close" id="product-modal-close" aria-label="Close">×</button>
     <div class="modal-product">
-      <div class="modal-img"><img decoding="async" id="modal-img" src="" alt=""></div>
+      <div class="modal-img" id="modal-gallery">
+        <div class="modal-main">
+          <button type="button" class="g-nav g-prev" id="g-prev" aria-label="Previous image">&#8249;</button>
+          <img decoding="async" id="modal-img" src="" alt="">
+          <button type="button" class="g-nav g-next" id="g-next" aria-label="Next image">&#8250;</button>
+        </div>
+        <div class="modal-thumbs" id="modal-thumbs" role="list"></div>
+      </div>
       <div class="modal-info">
         <span class="eyebrow" id="modal-eyebrow">Product detail</span>
         <h3 id="modal-title"></h3>
@@ -1215,7 +1240,7 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
 
 <script>
 (function(){
-  var products = [{"id": "ed-tablets", "name": "Erectile Dysfunction (Naturise)", "img": "assets/wp/uploads/2026/07/Tablets.webp", "specs": ["60 tablets", "One-month dose", "Multi-mechanism NO support"], "cardDesc": "Nitric-oxide support, vascular health, energy, stamina and botanical vitality in one platform.", "desc": "A next-generation, multi-mechanism men's sexual wellness formulation that brings together nitric-oxide support, vascular health, energy, stamina and botanical vitality in a single platform. Unlike single-ingredient ED products, the formulation combines high-quality USP-grade inputs, targeted amino acids, standardized botanicals, Cordyceps and icariin to address multiple aspects associated with healthy erectile function and male performance. The formulation can be standardized, potency-adjusted and customized for different dosage forms and market requirements, giving nutraceutical brands a scientifically positioned and commercially flexible solution for the growing men's sexual wellness market.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["L-arginine", "L-citrulline", "Pycnogenol", "Horny goat weed", "Cordyceps"]}, {"id": "pe-management", "name": "Premature Ejaculation Management (Eternax)", "img": "assets/wp/uploads/2026/07/Tablets.webp", "specs": ["60 tablets", "One-month dose", "GABA + theanine + Rhodiola"], "cardDesc": "Relaxation, sexual control, stamina and confidence in a targeted natural formulation.", "desc": "A targeted natural men's sexual wellness formulation designed to support relaxation, sexual control, stamina and confidence for men seeking support against premature ejaculation. The synergistic blend of GABA, passion flower, Rhodiola rosea, Cordyceps, L-theanine and magnesium supports a calmer stress response, sustained energy and physical endurance. This multi-dimensional approach provides a differentiated platform for sexual performance, intimate confidence and overall male wellness.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["GABA", "L-theanine", "Passion flower", "5-HTP", "Rhodiola rosea"]}, {"id": "mood-vitality", "name": "Mood, Vitality & Sexual Wellness (Gear Up)", "img": "assets/wp/uploads/2026/07/Performance-Energy.webp", "specs": ["60 tablets", "One-month dose", "Cordyceps + Mucuna + Damiana"], "cardDesc": "Mood balance, mental performance, energy, stamina and sexual wellness.", "desc": "An advanced multi-targeted men's daily wellness formulation designed to support mood balance, mental performance, energy, stamina and sexual wellness. The synergistic blend of Cordyceps, Damiana, Mucuna pruriens, L-theanine and zinc, complemented by adaptogenic and antioxidant support, targets key pathways involved in stress response, energy metabolism, physical vitality and overall male well-being. Ideal for daily-use men's vitality and sexual wellness products.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["Cordyceps", "L-theanine", "Mucuna pruriens", "Damiana", "Caffeine"]}, {"id": "men-fertility", "name": "Men’s Fertility ('Y' Vibe)", "img": "assets/wp/uploads/2026/07/Tablets.webp", "specs": ["60 tablets", "1200 mg per tablet", "Putranjiva + Lycium + Cordyceps"], "cardDesc": "Comprehensive nutritional and therapeutic support for male reproductive health.", "desc": "An advanced natural men's reproductive wellness formulation combining traditional Ayurvedic botanicals, amino acids, vitamins and essential minerals to provide comprehensive nutritional and therapeutic support for male fertility, reproductive health and overall vitality. Carefully designed with dose-optimized synergistic blends of Putranjiva roxburghii, Lycium barbarum (goji berry), Ashwagandha and Cordyceps, complemented by L-carnitine, zinc, folic acid (as L-methylfolate) and Vitamins C & D to support healthy reproductive function, antioxidant protection and overall male wellness.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1200 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"]], "ingredients": ["Putranjiva roxburghii — 400 mg", "Lycium barbarum — 350 mg", "Ashwagandha (Withania somnifera) extract — 220 mg", "L-Carnitine hydrochloride — 100 mg", "Vitamin C (L-ascorbic acid) — 32 mg", "Ophiocordyceps sinensis — 30 mg", "Zinc sulphate — 6.6 mg", "Folic acid (L-methylfolate, glucosamine salt) — 110 µg", "Vitamin D3 (cholecalciferol) — 300 IU (7.5 µg)"]}, {"id": "testosterone-boost", "name": "Testosterone Boost (Axtro-T)", "img": "assets/wp/uploads/2026/07/Performance-Energy.webp", "specs": ["60 tablets", "One-month dose", "Ashwagandha + Shilajit + Tongkat Ali"], "cardDesc": "Standardized botanicals with zinc, Vitamin D and magnesium for healthy testosterone status.", "desc": "A scientifically positioned men's testosterone and vitality formulation combining standardized botanical extracts and key nutritional support to promote healthy testosterone status, energy, strength, stamina and physical performance. The synergistic blend of Ashwagandha, Shilajit, Tongkat Ali, fenugreek, Cuscuta and Mondia whitei, complemented with zinc, Vitamin D and magnesium, targets pathways associated with hormonal balance, energy metabolism, stress response and male vitality. A differentiated, standardized and customizable platform for premium daily men's wellness products.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["Ashwagandha", "Shilajit", "Tongkat Ali", "Fenugreek", "Cuscuta seed"]}];
+  var products = [{"id": "ed-tablets", "name": "Erectile Dysfunction (Naturise)", "img": "assets/products/gallery/naturise/01.webp", "specs": ["60 tablets", "One-month dose", "Multi-mechanism NO support"], "cardDesc": "Nitric-oxide support, vascular health, energy, stamina and botanical vitality in one platform.", "desc": "A next-generation, multi-mechanism men's sexual wellness formulation that brings together nitric-oxide support, vascular health, energy, stamina and botanical vitality in a single platform. Unlike single-ingredient ED products, the formulation combines high-quality USP-grade inputs, targeted amino acids, standardized botanicals, Cordyceps and icariin to address multiple aspects associated with healthy erectile function and male performance. The formulation can be standardized, potency-adjusted and customized for different dosage forms and market requirements, giving nutraceutical brands a scientifically positioned and commercially flexible solution for the growing men's sexual wellness market.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["L-arginine", "L-citrulline", "Pycnogenol", "Horny goat weed", "Cordyceps"], "gallery": ["assets/products/gallery/naturise/01.webp", "assets/products/gallery/naturise/02.webp", "assets/products/gallery/naturise/03.webp", "assets/products/gallery/naturise/04.webp", "assets/products/gallery/naturise/05.webp", "assets/products/gallery/naturise/06.webp", "assets/products/gallery/naturise/07.webp", "assets/products/gallery/naturise/08.webp"]}, {"id": "pe-management", "name": "Premature Ejaculation Management (Eternax)", "img": "assets/products/gallery/eternax/01.webp", "specs": ["60 tablets", "One-month dose", "GABA + theanine + Rhodiola"], "cardDesc": "Relaxation, sexual control, stamina and confidence in a targeted natural formulation.", "desc": "A targeted natural men's sexual wellness formulation designed to support relaxation, sexual control, stamina and confidence for men seeking support against premature ejaculation. The synergistic blend of GABA, passion flower, Rhodiola rosea, Cordyceps, L-theanine and magnesium supports a calmer stress response, sustained energy and physical endurance. This multi-dimensional approach provides a differentiated platform for sexual performance, intimate confidence and overall male wellness.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["GABA", "L-theanine", "Passion flower", "5-HTP", "Rhodiola rosea"], "gallery": ["assets/products/gallery/eternax/01.webp", "assets/products/gallery/eternax/02.webp", "assets/products/gallery/eternax/03.webp", "assets/products/gallery/eternax/04.webp", "assets/products/gallery/eternax/05.webp", "assets/products/gallery/eternax/06.webp", "assets/products/gallery/eternax/07.webp", "assets/products/gallery/eternax/08.webp"]}, {"id": "mood-vitality", "name": "Mood, Vitality & Sexual Wellness (Gear Up)", "img": "assets/products/gallery/gear-up/01.webp", "specs": ["60 tablets", "One-month dose", "Cordyceps + Mucuna + Damiana"], "cardDesc": "Mood balance, mental performance, energy, stamina and sexual wellness.", "desc": "An advanced multi-targeted men's daily wellness formulation designed to support mood balance, mental performance, energy, stamina and sexual wellness. The synergistic blend of Cordyceps, Damiana, Mucuna pruriens, L-theanine and zinc, complemented by adaptogenic and antioxidant support, targets key pathways involved in stress response, energy metabolism, physical vitality and overall male well-being. Ideal for daily-use men's vitality and sexual wellness products.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["Cordyceps", "L-theanine", "Mucuna pruriens", "Damiana", "Caffeine"], "gallery": ["assets/products/gallery/gear-up/01.webp", "assets/products/gallery/gear-up/02.webp", "assets/products/gallery/gear-up/03.webp", "assets/products/gallery/gear-up/04.webp", "assets/products/gallery/gear-up/05.webp", "assets/products/gallery/gear-up/06.webp", "assets/products/gallery/gear-up/07.webp", "assets/products/gallery/gear-up/08.webp"]}, {"id": "men-fertility", "name": "Men’s Fertility ('Y' Vibe)", "img": "assets/products/gallery/y-vibe/01.webp", "specs": ["60 tablets", "1200 mg per tablet", "Putranjiva + Lycium + Cordyceps"], "cardDesc": "Comprehensive nutritional and therapeutic support for male reproductive health.", "desc": "An advanced natural men's reproductive wellness formulation combining traditional Ayurvedic botanicals, amino acids, vitamins and essential minerals to provide comprehensive nutritional and therapeutic support for male fertility, reproductive health and overall vitality. Carefully designed with dose-optimized synergistic blends of Putranjiva roxburghii, Lycium barbarum (goji berry), Ashwagandha and Cordyceps, complemented by L-carnitine, zinc, folic acid (as L-methylfolate) and Vitamins C & D to support healthy reproductive function, antioxidant protection and overall male wellness.", "meta": [["Pack size", "60 tablets"], ["Serving", "1 tablet (1200 mg)"], ["Suggested use", "2 tablets daily after meals, or as directed by your healthcare professional"], ["Pack duration", "One month"]], "ingredients": ["Putranjiva roxburghii — 400 mg", "Lycium barbarum — 350 mg", "Ashwagandha (Withania somnifera) extract — 220 mg", "L-Carnitine hydrochloride — 100 mg", "Vitamin C (L-ascorbic acid) — 32 mg", "Ophiocordyceps sinensis — 30 mg", "Zinc sulphate — 6.6 mg", "Folic acid (L-methylfolate, glucosamine salt) — 110 µg", "Vitamin D3 (cholecalciferol) — 300 IU (7.5 µg)"], "gallery": ["assets/products/gallery/y-vibe/01.webp", "assets/products/gallery/y-vibe/02.webp", "assets/products/gallery/y-vibe/03.webp", "assets/products/gallery/y-vibe/04.webp", "assets/products/gallery/y-vibe/05.webp", "assets/products/gallery/y-vibe/06.webp", "assets/products/gallery/y-vibe/07.webp", "assets/products/gallery/y-vibe/08.webp"]}, {"id": "testosterone-boost", "name": "Testosterone Boost (Axtro-T)", "img": "assets/products/gallery/axtro-t/01.webp", "specs": ["60 tablets", "One-month dose", "Ashwagandha + Shilajit + Tongkat Ali"], "cardDesc": "Standardized botanicals with zinc, Vitamin D and magnesium for healthy testosterone status.", "desc": "A scientifically positioned men's testosterone and vitality formulation combining standardized botanical extracts and key nutritional support to promote healthy testosterone status, energy, strength, stamina and physical performance. The synergistic blend of Ashwagandha, Shilajit, Tongkat Ali, fenugreek, Cuscuta and Mondia whitei, complemented with zinc, Vitamin D and magnesium, targets pathways associated with hormonal balance, energy metabolism, stress response and male vitality. A differentiated, standardized and customizable platform for premium daily men's wellness products.", "meta": [["Pack size", "60 tablets"], ["Dose", "One-month dose"]], "ingredients": ["Ashwagandha", "Shilajit", "Tongkat Ali", "Fenugreek", "Cuscuta seed"], "gallery": ["assets/products/gallery/axtro-t/01.webp", "assets/products/gallery/axtro-t/02.webp", "assets/products/gallery/axtro-t/03.webp", "assets/products/gallery/axtro-t/04.webp", "assets/products/gallery/axtro-t/05.webp", "assets/products/gallery/axtro-t/06.webp", "assets/products/gallery/axtro-t/07.webp", "assets/products/gallery/axtro-t/08.webp"]}];
   var faqs = [{"q": "What is the standard pack size?", "a": "60 tablets, a one-month dose at the labelled serving, across all five formulations."}, {"q": "How is the ED formulation different from the ED spray?", "a": "The tablet (Naturise) is a daily multi-mechanism formulation built on L-arginine, L-citrulline, Pycnogenol, horny goat weed and Cordyceps. The spray is a metered sublingual format built on Nitrosigine®, Cordyceps and pine bark."}, {"q": "How do the fertility and testosterone formulations differ?", "a": "The fertility formulation is built on Putranjiva, Lycium barbarum (goji), Ashwagandha and Cordyceps, complemented by L-carnitine, zinc, folic acid and Vitamins C and D. The testosterone formulation is built on Ashwagandha, Shilajit, Tongkat Ali, fenugreek, Cuscuta and Mondia whitei, complemented with zinc, Vitamin D and magnesium."}, {"q": "Can we change the ingredients or doses?", "a": "Yes. Customizable formulations, ingredient selection and dosage optimization are available for healthcare companies and private-label partners."}, {"q": "Is there an instant-onset option?", "a": "Yes — the Instant Sex Drive effervescent in our Effervescents range peaks at around 30 minutes and lasts roughly four hours."}, {"q": "Are these finished products or bulk?", "a": "These are finished tablet formulations, ready for private-label finishing."}];
   var note = "Customizable formulations, ingredient selection and dosage optimization are available for healthcare companies and private-label partners.";
 
@@ -1281,12 +1306,49 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
     var m = /^assets\/wp\/uploads\/2026\/07\/([\w-]+)\.webp$/.exec(src);
     return (m && POPUP_CROPPED.indexOf(m[1]) !== -1) ? 'assets/products/popup/' + m[1] + '.webp' : src;
   }
+  // ---- product image gallery ----
+  var galleryImgs = [], galleryIdx = 0, galleryName = '';
+  function showGalleryImg(i){
+    if(!galleryImgs.length) return;
+    galleryIdx = (i + galleryImgs.length) % galleryImgs.length;
+    var main = document.getElementById('modal-img');
+    main.src = galleryImgs[galleryIdx];
+    main.alt = galleryName + (galleryImgs.length > 1 ? ' – image ' + (galleryIdx + 1) + ' of ' + galleryImgs.length : '');
+    var thumbs = document.querySelectorAll('#modal-thumbs button');
+    for(var k = 0; k < thumbs.length; k++){
+      thumbs[k].classList.toggle('active', k === galleryIdx);
+      thumbs[k].setAttribute('aria-current', k === galleryIdx ? 'true' : 'false');
+    }
+  }
+  function setGallery(p){
+    var wrap = document.getElementById('modal-gallery');
+    var thumbs = document.getElementById('modal-thumbs');
+    galleryName = p.name;
+    galleryImgs = (p.gallery && p.gallery.length) ? p.gallery.slice() : [typeof popupImg === 'function' ? popupImg(p.img) : p.img];
+    wrap.classList.toggle('has-gallery', galleryImgs.length > 1);
+    thumbs.innerHTML = galleryImgs.length > 1 ? galleryImgs.map(function(src, i){
+      return '<button type="button" role="listitem" data-i="'+i+'" aria-label="Show image '+(i+1)+'">'+
+             '<img src="'+src+'" alt="" loading="lazy" decoding="async"></button>';
+    }).join('') : '';
+    showGalleryImg(0);
+  }
+  document.getElementById('modal-thumbs').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-i]');
+    if(b) showGalleryImg(parseInt(b.getAttribute('data-i'), 10));
+  });
+  document.getElementById('g-prev').addEventListener('click', function(){ showGalleryImg(galleryIdx - 1); });
+  document.getElementById('g-next').addEventListener('click', function(){ showGalleryImg(galleryIdx + 1); });
+  document.addEventListener('keydown', function(e){
+    if(!productOverlay.classList.contains('active') || galleryImgs.length < 2) return;
+    if(e.key === 'ArrowLeft') showGalleryImg(galleryIdx - 1);
+    if(e.key === 'ArrowRight') showGalleryImg(galleryIdx + 1);
+  });
+
   function openProductModal(id){
     var p = products.find(function(x){return x.id === id;});
     if(!p) return;
     activeProductId = id;
-    document.getElementById('modal-img').src = popupImg(p.img);
-    document.getElementById('modal-img').alt = p.name;
+    setGallery(p);
     document.getElementById('modal-title').textContent = p.name;
     document.getElementById('modal-desc').textContent = p.desc;
     document.getElementById('modal-specs').innerHTML =
