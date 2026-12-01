@@ -662,6 +662,10 @@ body, button, input, select, textarea, .ast-button, .ast-custom-button {
         .vhs-btn-primary, .vhs-btn-secondary { font-size: 14px; padding: 13px 24px; }
         .vhs-hero-certs { margin: 28px auto 0; max-width: 460px; }
     }
+    /* Phones: taller strip so the product cycle (right 48% of the banner) fills the screen width */
+    @media (max-width: 600px) {
+        .vhs-hero { --vhs-strip: 96vw; }
+    }
 
     /* ================= STATS RIBBON (whole-bar capsule design) ================= */
     .vrb-ribbon { background: #ffffff; padding: 48px 40px 70px; }
